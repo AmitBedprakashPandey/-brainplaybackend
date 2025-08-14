@@ -4,7 +4,6 @@ const Participant = require('../Model/Participant');
 // Email setup (Gmail example)
 const transporter = nodemailer.createTransport({
   host:process.env.SMPT_HOST,
-  // service: 'gmail',
   secure:true,
   port:process.env.SMPT_PORT,
   auth: {
@@ -157,7 +156,7 @@ exports.testmail= async (req,res)=>{
     res.json({error:"email not send"})
   } else {
     res.json({message:"email send"})
-    console.log('Email sent: ' + info.response);
+    console.log('Email sent: ' + info);
   }
 });
 }
