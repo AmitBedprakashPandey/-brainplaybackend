@@ -45,25 +45,40 @@ exports.registerParticipant = async (req, res) => {
     // Create participant
     const participant = new Participant({
       fullName: req.body.fullName,
-      emailAddress: req.body.emailAddress,
-      age: req.body.age,
-      class: req.body.class,
-      category: req.body.category,
+      fatherName: req.body.fatherName,
+      motherName: req.body.motherName,
+      dateOfBirth: req.body.dateOfBirth,
+      aadharNumber: req.body.aadharNumber,
+      addressLine1: req.body.addressLine1,
+      addressLine2: req.body.addressLine2,
+      city: req.body.city,
+      state: req.body.state,
+      pinCode: req.body.pinCode,
+      primaryPhone: req.body.primaryPhone,
+      alternatePhone: req.body.alternatePhone,
+      email: req.body.email,
+      gender: req.body.gender,
       schoolName: req.body.schoolName,
+      principalName: req.body.principalName,
+      schoolContactNumber: req.body.schoolContactNumber,
+      schoolEmail: req.body.schoolEmail,
+      schoolAddressLine1: req.body.schoolAddressLine1,
+      schoolAddressLine2: req.body.schoolAddressLine2,
+      schoolCity: req.body.schoolCity,
+      schoolState: req.body.schoolState,
+      schoolPinCode: req.body.schoolPinCode,
+      category: req.body.category,
+      participationType: req.body.participationType,
+      sportsEvents: req.body.sportsEvents || [],
       profilePhoto: profilePhotoBase64,
-      academicCompetitions: req.body.academicCompetitions || [],
-      sportsTournaments: req.body.sportsTournaments || [],
-      termsAccepted: req.body.termsAccepted,
     });
 
     await participant.save();
 
-    await mailController.sendCancelEmail(participant);
-
     res
       .status(201)
       .json({
-        message: "Registration successful and email sent",
+        message: "Registration successful",
         data: participant,
       });
   } catch (err) {
@@ -77,6 +92,8 @@ exports.getParticipants = async (req, res) => {
     const participants = await Participant.find();
     res.json(participants);
   } catch (err) {
+    console.log(err);
+    
     res.status(500).json({ error: err.message });
   }
 };
@@ -155,31 +172,8 @@ exports.rejectParticipant = async (req, res) => {
 
 exports.getParticipantsForDashboard = async (req, res) => {
   try {
-    const participants = await Participant.find().lean();
-
-    // Add latest email info
-    const formatted = participants.map(p => {
-      let latestMail = null;
-
-      if (p.mailHistory && p.mailHistory.length > 0) {
-        // Sort mailHistory by sentAt DESC
-        latestMail = [...p.mailHistory].sort((a, b) => new Date(b.sentAt) - new Date(a.sentAt))[0];
-      }
-
-      return {
-        ...p,
-        latestMail // { subject, message, status, sentAt }
-      };
-    });
-
-    // Sort participants by latest mail date DESC
-    formatted.sort((a, b) => {
-      const dateA = a.latestMail ? new Date(a.latestMail.sentAt) : 0;
-      const dateB = b.latestMail ? new Date(b.latestMail.sentAt) : 0;
-      return dateB - dateA;
-    });
-
-    res.json(formatted);
+    const participants = await Participant.find();
+    res.json(participants);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

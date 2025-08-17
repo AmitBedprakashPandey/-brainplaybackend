@@ -1,56 +1,60 @@
-const mongoose = require('mongoose');
+const mongoose = require("mongoose");
 
-const eventSchema = new mongoose.Schema({
-  name: { type: String, required: true },
-  price: { type: Number, required: true },
-  type: { type: String, enum: ['team', 'individual', null], default: null }
-});
-
-const mailLogSchema = new mongoose.Schema({
-  subject: String,
-  message: String,
-  status: { type: String, enum: ['otp', 'success', 'reject', 'cancel', 'postpone', 'other'] },
-  sentAt: { type: Date, default: Date.now }
-});
-
-const participantSchema = new mongoose.Schema({
-  fullName: { type: String, required: true, trim: true },
-  emailAddress: {
-    type: String,
-    required: true,
-    trim: true,
-    lowercase: true,
-    match: [/^\S+@\S+\.\S+$/, 'Please enter a valid email address']
-  },
-  age: { type: Number, required: true, min: 1 },
-  class: { type: String, required: true },
-  category: { type: String, required: true },
-  schoolName: { type: String, required: true },
-  profilePhoto: {
-    type: String,
-    validate: {
-      validator: function (value) {
-        if (!value) return true;
-        return /^data:image\/(jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(value);
-      },
-      message: 'Invalid Base64 image format'
+const participantSchema = new mongoose.Schema(
+  {
+    fullName: { type: String, required: true, trim: true },
+    fatherName: { type: String, required: true, trim: true },
+    motherName: { type: String, required: true, trim: true },
+    dateOfBirth: { type: String, required: true },
+    aadharNumber: { type: String, required: true, trim: true },
+    addressLine1: { type: String, required: true, trim: true },
+    addressLine2: { type: String, trim: true },
+    city: { type: String, required: true, trim: true },
+    state: { type: String, required: true, trim: true },
+    pinCode: { type: String, required: true, trim: true },
+    primaryPhone: { type: String, required: true, trim: true },
+    alternatePhone: { type: String, trim: true },
+    email: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      match: [/^\S+@\S+\.\S+$/, "Please enter a valid email address"],
     },
-    default: null
+    gender: { type: String, required: true, trim: true },
+    schoolName: { type: String, required: true, trim: true },
+    principalName: { type: String, required: true, trim: true },
+    schoolContactNumber: { type: String, required: true, trim: true },
+    schoolEmail: {
+      type: String,
+      required: true,
+      trim: true,
+      lowercase: true,
+      match: [/^\S+@\S+\.\S+$/, "Please enter a valid email address"],
+    },
+    schoolAddressLine1: { type: String, required: true, trim: true },
+    schoolAddressLine2: { type: String, trim: true },
+    schoolCity: { type: String, required: true, trim: true },
+    schoolState: { type: String, required: true, trim: true },
+    schoolPinCode: { type: String, required: true, trim: true },
+    category: { type: String, required: true, trim: true },
+    participationType: { type: String, required: true, trim: true },
+    sportsEvents: { type: [String], default: [] },
+    profilePhoto: {
+      type: String,
+      validate: {
+        validator: function (value) {
+          if (!value) return true;
+          return /^data:image\/(jpeg|jpg|png);base64,[A-Za-z0-9+/=]+$/.test(
+            value
+          );
+        },
+        message: "Invalid Base64 image format",
+      },
+      default: null,
+    },
   },
-  academicCompetitions: { type: [eventSchema], default: [] },
-  sportsTournaments: { type: [eventSchema], default: [] },
-  totalAmount: { type: Number, default: 0 },
-  termsAccepted: { type: Boolean, required: true },
+  { timestamps: true }
+);
 
-   mailHistory: [mailLogSchema],
-
-}, { timestamps: true });
-
-participantSchema.pre('save', function (next) {
-  const academicTotal = this.academicCompetitions.reduce((sum, e) => sum + e.price, 0);
-  const sportsTotal = this.sportsTournaments.reduce((sum, e) => sum + e.price, 0);
-  this.totalAmount = academicTotal + sportsTotal;
-  next();
-});
-
-module.exports = mongoose.model('Participant', participantSchema);
+module.exports = mongoose.model("Participant", participantSchema);
