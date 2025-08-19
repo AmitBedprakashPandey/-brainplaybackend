@@ -16,11 +16,11 @@ app.use(cors());
 
 app.use(express.json({ limit: '5mb' })); // Allow large Base64 uploads
 
-app.use('/api/student', participantRoutes);
-app.use('/api/exam', examRoutes);
-app.use('/api/school', schoolRoutes);
-app.use('/api/payment', paymentRoutes);
-app.use('/api/post', postRoutes);
+app.use('/api/students', participantRoutes);
+app.use('/api/exams', examRoutes);
+app.use('/api/schools', schoolRoutes);
+app.use('/api/payments', paymentRoutes);
+app.use('/api/news', postRoutes);
 
 app.use('/api/mail', mailRoutes);
 

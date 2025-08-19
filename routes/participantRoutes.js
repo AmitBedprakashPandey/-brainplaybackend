@@ -14,13 +14,11 @@ const upload = multer({
 });
 
 
-router.post('/', upload.single('profilePhoto'), controller.registerParticipant);
+router.post('/', controller.registerParticipant);
 router.get('/', controller.getParticipants);
-router.get('/:id', controller.getParticipant);
 router.put('/:id', controller.updateParticipant);
 router.delete('/:id', controller.deleteParticipant);
-router.patch('/:id/cancel', controller.cancelParticipant);
-router.patch('/:id/reject', controller.rejectParticipant);
+router.patch('/status/:id', controller.upateStatusParticipant);
 
 
 

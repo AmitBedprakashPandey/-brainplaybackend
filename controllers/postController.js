@@ -2,14 +2,12 @@ const Post = require("../Model/Post");
 
 // CREATE Post
 exports.createPost = async (req, res) => {
-  try {
-    const post = new Post(req.body);
-    await post.save();
-    res.status(201).json({
-      message: "Post created successfully",
-      data: post,
-    });
+  try {    
+    const post = new Post(req.body); 
+   await  Post.create(post)
+    res.status(201).json(post);
   } catch (err) {
+    
     res.status(400).json({ error: err.message });
   }
 };
@@ -38,6 +36,7 @@ exports.getPost = async (req, res) => {
 // UPDATE Post
 exports.updatePost = async (req, res) => {
   try {
+    
     const updated = await Post.findByIdAndUpdate(
       req.params.id,
       req.body,

@@ -22,66 +22,11 @@ async function bufferToBase64Max600KB(buffer, format) {
 // CREATE & AUTO EMAIL
 exports.registerParticipant = async (req, res) => {
   try {
-    let profilePhotoBase64 = null;
-
-    if (req.file) {
-      const ext = req.file.originalname.split(".").pop().toLowerCase();
-      profilePhotoBase64 = await bufferToBase64Max600KB(req.file.buffer, ext);
-    }
-
-    if (req.body.profilePhotoBase64) {
-      const matches = req.body.profilePhotoBase64.match(
-        /^data:image\/(jpeg|jpg|png);base64,(.+)$/
-      );
-      if (!matches)
-        return res.status(400).json({ error: "Invalid Base64 image format" });
-
-      const ext = matches[1];
-      const base64Data = matches[2];
-      const buffer = Buffer.from(base64Data, "base64");
-      profilePhotoBase64 = await bufferToBase64Max600KB(buffer, ext);
-    }
-
     // Create participant
-    const participant = new Participant({
-      fullName: req.body.fullName,
-      fatherName: req.body.fatherName,
-      motherName: req.body.motherName,
-      dateOfBirth: req.body.dateOfBirth,
-      aadharNumber: req.body.aadharNumber,
-      addressLine1: req.body.addressLine1,
-      addressLine2: req.body.addressLine2,
-      city: req.body.city,
-      state: req.body.state,
-      pinCode: req.body.pinCode,
-      primaryPhone: req.body.primaryPhone,
-      alternatePhone: req.body.alternatePhone,
-      email: req.body.email,
-      gender: req.body.gender,
-      schoolName: req.body.schoolName,
-      principalName: req.body.principalName,
-      schoolContactNumber: req.body.schoolContactNumber,
-      schoolEmail: req.body.schoolEmail,
-      schoolAddressLine1: req.body.schoolAddressLine1,
-      schoolAddressLine2: req.body.schoolAddressLine2,
-      schoolCity: req.body.schoolCity,
-      schoolState: req.body.schoolState,
-      schoolPinCode: req.body.schoolPinCode,
-      category: req.body.category,
-      participationType: req.body.participationType,
-      sportsEvents: req.body.sportsEvents || [],
-      profilePhoto: profilePhotoBase64,
-    });
-
-    await participant.save();
-
-    res
-      .status(201)
-      .json({
-        message: "Registration successful",
-        data: participant,
-      });
-  } catch (err) {
+    const participant = await Participant.create(req.body);
+    
+    res.status(201).json(participant);
+    } catch (err) {
     res.status(400).json({ error: err.message });
   }
 };
@@ -90,9 +35,9 @@ exports.registerParticipant = async (req, res) => {
 exports.getParticipants = async (req, res) => {
   try {
     const participants = await Participant.find();
+    
     res.json(participants);
   } catch (err) {
-    console.log(err);
     
     res.status(500).json({ error: err.message });
   }
@@ -113,13 +58,14 @@ exports.getParticipant = async (req, res) => {
 // UPDATE
 exports.updateParticipant = async (req, res) => {
   try {
-    const updated = await Participant.findByIdAndUpdate(
-      req.params.id,
+   
+    const updated = await Participant.findByIdAndUpdate(req.body._id,
       req.body,
       { new: true }
     );
     if (!updated)
       return res.status(404).json({ error: "Participant not found" });
+
     res.json(updated);
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -155,16 +101,18 @@ exports.cancelParticipant = async (req, res) => {
 };
 
 // REJECT
-exports.rejectParticipant = async (req, res) => {
+exports.upateStatusParticipant = async (req, res) => {
   try {
+    const {status,reason} = req.body
+    
     const participant = await Participant.findByIdAndUpdate(
       req.params.id,
-      { status: "rejected" },
+      { status:status,reason:reason },
       { new: true }
     );
     if (!participant)
       return res.status(404).json({ error: "Participant not found" });
-    res.json({ message: "Participant rejected", data: participant });
+    res.json(participant);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }

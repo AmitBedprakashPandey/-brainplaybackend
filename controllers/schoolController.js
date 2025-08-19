@@ -2,13 +2,10 @@ const School = require("../Model/School");
 
 // CREATE School
 exports.createSchool = async (req, res) => {
-  try {
+  try {    
     const school = new School(req.body);
-    await school.save();
-    res.status(201).json({
-      message: "School created successfully",
-      data: school,
-    });
+    await School.create(school);
+    res.status(201).json(school);
   } catch (err) {
     res.status(400).json({ error: err.message });
   }

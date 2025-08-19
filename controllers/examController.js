@@ -3,8 +3,10 @@ const Exam = require("../Model/Exam");
 // CREATE Exam
 exports.createExam = async (req, res) => {
   try {
+    
     const exam = new Exam(req.body);
     await exam.save();
+    console.log(exam);
     res.status(201).json({
       message: "Exam created successfully",
       data: exam,
