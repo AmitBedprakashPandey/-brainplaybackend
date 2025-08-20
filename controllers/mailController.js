@@ -142,10 +142,10 @@ exports.bulkCancelEmail = async (req, res) => {
 
 const mailOptions = {
   from:  process.env.EMAIL_USER, // sender address
-  to: 'kumartechinfo92@gmial.com', // list of receivers
+  to: 'kumartechinfo92@gmail.com', // list of receivers
   subject: 'Test Email from Node.js', // Subject line
-  text: 'Hello! This is a test email sent using Nodemailer.', // plain text body
-  html: '<b>Hello! This is a test email sent using Nodemailer.</b>', // html body
+  text: 'This is 456252 OTP', // plain text body
+  // html: '<b>Hello! This is a test email sent using Nodemailer.</b>', // html body
 };
 
 exports.testmail= async (req,res)=>{
