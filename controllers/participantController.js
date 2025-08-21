@@ -23,9 +23,13 @@ async function bufferToBase64Max600KB(buffer, format) {
 exports.registerParticipant = async (req, res) => {
   try {
     // Create participant
-    const participant = await Participant.create(req.body);
     
-    res.status(201).json(participant);
+    console.log(req.body);
+    const newData= new Participant(req.body)
+
+    await Participant.create(req.body);
+    
+    res.status(201).json(newData);
     } catch (err) {
     res.status(400).json({ error: err.message });
   }

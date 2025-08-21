@@ -5,9 +5,11 @@ const mongoose = require('mongoose');
 const participantRoutes = require('./routes/participantRoutes');
 const mailRoutes = require('./routes/mailRoutes');
 const examRoutes = require('./routes/examRoutes');
+const eventRoutes = require('./routes/EventsRoutes');
 const schoolRoutes = require('./routes/schoolRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const postRoutes = require('./routes/postRoutes');
+const otpRoutes = require('./routes/OtpRoutes');
 
 const app = express();
 
@@ -18,9 +20,11 @@ app.use(express.json({ limit: '5mb' })); // Allow large Base64 uploads
 
 app.use('/api/students', participantRoutes);
 app.use('/api/exams', examRoutes);
+app.use('/api/events', eventRoutes);
 app.use('/api/schools', schoolRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/news', postRoutes);
+app.use('/api/otp', otpRoutes);
 
 app.use('/api/mail', mailRoutes);
 
