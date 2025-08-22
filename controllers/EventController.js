@@ -24,6 +24,7 @@ exports.updateEvents = async (req, res) => {
     res.status(400).json({ error: err.message });
   }
 };
+
 exports.deleteEvents = async (req, res) => {
   try {
     const newData = new EventSchema(req.body);
@@ -36,6 +37,17 @@ exports.deleteEvents = async (req, res) => {
 };
 
 exports.fetchEvents = async (req, res) => {
+  try {
+    const data = await EventSchema.find()
+    res.status(201).json(data);
+  } catch (err) {
+    console.log(err);
+    res.status(400).json({ error: err.message });
+  }
+};
+
+
+exports.fetchEventsForWeb = async (req, res) => {
   try {
     const data = await EventSchema.find()
     res.status(201).json(data);

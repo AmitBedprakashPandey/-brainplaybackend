@@ -6,12 +6,12 @@ const path = require("path");
 exports.createExam = async (req, res) => {
   try {
     const exam = new Exam(req.body);
-
     if (req.file) {
-      exam.syllabusPdf = `/uploads/pdf/${req.file.filename}`;
+       const pdfBase64 = req.file.buffer.toString("base64");
+      exam.syllabusPdf = `data:${req.file.mimetype};base64,${pdfBase64}`;
     }
-    await exam.save();
-    res.status(201).json(exam);
+    await exam.save();    
+    res.status(201).json(2);
   } catch (err) {
     console.log(err);
 
@@ -22,9 +22,18 @@ exports.createExam = async (req, res) => {
 exports.getPdf = async (req, res) => {
   try {
     const exam = await Exam.findById(req.params.id);
-    if (!exam || !exam.syllabusPdf) {
+    if (!exam.syllabusPdf) {
       return res.status(404).json({ message: "Syllabus not found" });
     }
+    const base64Data = exam.syllabusPdf.split(",")[1];
+     const buffer = Buffer.from(base64Data, "base64");
+
+      res.setHeader("Content-Disposition", "attachment; filename=syllabus.pdf");
+    res.setHeader("Content-Type", "application/pdf");
+
+      // Send PDF buffer
+    res.send(buffer);
+    
     // absolute file path
     const filePath = path.join(__dirname, "..", exam.syllabusPdf);
 
@@ -41,6 +50,15 @@ exports.getPdf = async (req, res) => {
 
 // READ - Get all exams
 exports.getExams = async (req, res) => {
+  try {
+    const exams = await Exam.find();
+    res.json(exams);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
+exports.getAllExamsForWeb = async (req, res) => {
   try {
     const exams = await Exam.find();
     res.json(exams);
@@ -67,23 +85,14 @@ exports.updateExam = async (req, res) => {
     if (!exam) return res.status(404).json({ message: "Exam not found" });
 
     // If new file uploaded, delete old one
-    if (req.file) {
-      if (exam.syllabusPdf) {
-        const oldPath = path.join(__dirname, "..", exam.syllabusPdf);
-
-        if (fs.existsSync(oldPath)) {
-          fs.unlinkSync(oldPath);
-          console.log("Deleted old PDF:", oldPath);
-        } else {
-          console.log("Old file not found:", oldPath);
-        }
-      }
-      req.body.syllabusPdf = `/uploads/pdf/${req.file.filename}`;
+    if (req.file) {      
+        // Replace PDF with new Base64
+      const pdfBase64 = req.file.buffer.toString("base64");
+      req.body.syllabusPdf = `data:${req.file.mimetype};base64,${pdfBase64}`;    
     }
 
-    const updated = await Exam.findByIdAndUpdate(req.params.id, req.body, {
-      new: true,
-    });
+    const updated = await Exam.findByIdAndUpdate(req.params.id, req.body, {new: true,});
+    
     if (!updated) return res.status(404).json({ error: "Exam not found" });
     res.json(updated);
   } catch (err) {
