@@ -22,6 +22,15 @@ exports.getPosts = async (req, res) => {
   }
 };
 
+exports.getPostsByStatus = async (req, res) => {
+  try {
+    const posts = await Post.find({status : "active"});
+    res.json(posts);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+};
+
 // READ - Get single post
 exports.getPost = async (req, res) => {
   try {

@@ -7,6 +7,7 @@ const postSchema = new mongoose.Schema(
     summary: { type: String, required: true, trim: true },
     category: { type: String, required: true, trim: true },
     author: { type: String, required: true, trim: true },
+    type: { type: String, required: true, trim: true },
     status: {
       type: String,
       required: true,

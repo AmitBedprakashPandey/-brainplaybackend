@@ -10,6 +10,8 @@ const schoolRoutes = require('./routes/schoolRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
 const postRoutes = require('./routes/postRoutes');
 const otpRoutes = require('./routes/OtpRoutes');
+const AuthRoutes = require('./routes/AuthRouter');
+const authMiddleware = require('./controllers/MildelwarController/authMiddleware').verifyToken;
 
 const app = express();
 
@@ -17,16 +19,16 @@ const app = express();
 app.use(cors());
 
 app.use(express.json({ limit: '5mb' })); // Allow large Base64 uploads
-
-app.use('/api/students', participantRoutes);
+app.use("/api/auth", AuthRoutes);
+app.use('/api/students',authMiddleware, participantRoutes);
 app.use('/api/exams', examRoutes);
 app.use('/api/events', eventRoutes);
-app.use('/api/schools', schoolRoutes);
-app.use('/api/payments', paymentRoutes);
-app.use('/api/news', postRoutes);
-app.use('/api/otp', otpRoutes);
+app.use('/api/schools',authMiddleware, schoolRoutes);
+app.use('/api/payments',authMiddleware, paymentRoutes);
+app.use('/api/news',authMiddleware, postRoutes);
+app.use('/api/otp',authMiddleware, otpRoutes);
 
-app.use('/api/mail', mailRoutes);
+app.use('/api/mail',authMiddleware, mailRoutes);
 
 mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log('✅ MongoDB connected'))
