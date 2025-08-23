@@ -5,7 +5,6 @@ exports.createEvents = async (req, res) => {
     
     const newData = new EventSchema(req.body);
     await EventSchema.create(newData)
-    console.log(EventSchema);
     res.status(201).json(newData);
   } catch (err) {
     console.log(err);

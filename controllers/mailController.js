@@ -156,7 +156,6 @@ exports.testmail= async (req,res)=>{
     res.json({error:"email not send"})
   } else {
     res.json({message:"email send"})
-    console.log('Email sent: ' + info);
   }
 });
 }
