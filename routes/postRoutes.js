@@ -4,10 +4,10 @@ const router = express.Router();
 const apiKey = require("../controllers/MildelwarController/apiKeyMiddleware")
 
 
+router.get('/get', apiKey, controller.getPosts);
 
 router.post('/', controller.createPost);
 router.get('/', controller.getPosts);
-router.get('/get', apiKey, controller.getPostsByStatus);
 router.get('/:id', controller.getPost);
 router.put('/:id', controller.updatePost);
 router.delete('/:id', controller.deletePost);

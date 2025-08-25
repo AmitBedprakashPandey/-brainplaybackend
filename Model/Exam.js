@@ -10,6 +10,7 @@ const examSchema = new mongoose.Schema(
     negativeMarks: { type: String},    
     price: { type: String, required: true },    
     examImage: { type: String, required: true, trim: true },    
+    examtype :{type:String,required : true},
     category: { type: String, required: true, trim: true },    
     syllabusPdf:{type:String,default:""},
     subject:{type:String,required:true},

@@ -24,12 +24,16 @@ exports.registerParticipant = async (req, res) => {
   try {
     // Create participant
     
+    console.log(req.body);
+    
     const newData= new Participant(req.body)
 
     await Participant.create(req.body);
     
     res.status(201).json(newData);
     } catch (err) {
+      console.log(err);
+      
     res.status(400).json({ error: err.message });
   }
 };

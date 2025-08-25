@@ -1,25 +1,15 @@
-const express = require('express');
-const multer = require('multer');
-const controller = require('../controllers/participantController');
+const express = require("express");
+const controller = require("../controllers/participantController");
 const router = express.Router();
+const apiVerify = require("../controllers/MildelwarController/apiKeyMiddleware");
+const authVerify = require("../controllers/MildelwarController/authMiddleware").verifyToken;
 
-const upload = multer({
-  storage: multer.memoryStorage(),
-  fileFilter(req, file, cb) {
-    if (!file.originalname.match(/\.(jpg|jpeg|png)$/i)) {
-      return cb(new Error('Only .jpg, .jpeg, or .png images are allowed'));
-    }
-    cb(null, true);
-  }
-});
+router.post("/save", apiVerify, controller.registerParticipant);
 
-
-router.post('/', controller.registerParticipant);
-router.get('/', controller.getParticipants);
-router.put('/:id', controller.updateParticipant);
-router.delete('/:id', controller.deleteParticipant);
-router.patch('/status/:id', controller.upateStatusParticipant);
-
-
+router.post("/", authVerify, controller.registerParticipant);
+router.get("/", authVerify, controller.getParticipants);
+router.put("/:id", authVerify, controller.updateParticipant);
+router.delete("/:id", authVerify, controller.deleteParticipant);
+router.patch("/status/:id", authVerify, controller.upateStatusParticipant);
 
 module.exports = router;
