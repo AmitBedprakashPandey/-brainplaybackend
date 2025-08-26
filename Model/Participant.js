@@ -30,7 +30,7 @@ const participantSchema = new mongoose.Schema(
     schoolPinCode: { type: String },
     profilePhotoBase64: { type: String, default: null },
     sportsEvents: {type:[]},
-    examsEveents: {type:[]},
+    examsEvents: {type:[]},
     classStandard: { type: String, required: true },
     status: { type: String, default: "pending" },
     reason: { type: String, },

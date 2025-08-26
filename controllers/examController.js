@@ -82,6 +82,9 @@ exports.getExam = async (req, res) => {
 exports.updateExam = async (req, res) => {
   try {
     const exam = await Exam.findById(req.params.id);
+
+    console.log(req.body.examType);
+    
     if (!exam) return res.status(404).json({ message: "Exam not found" });
 
     // If new file uploaded, delete old one

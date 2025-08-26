@@ -1,6 +1,8 @@
 const express = require('express');
 const controller = require('../controllers/schoolController');
 const router = express.Router();
+const apiKeyMiddleware = require("../controllers/MildelwarController/apiKeyMiddleware")
+router.post('/save',apiKeyMiddleware, controller.createSchool);
 
 router.post('/', controller.createSchool);
 router.get('/', controller.getSchools);

@@ -14,6 +14,7 @@ const schoolSchema = new mongoose.Schema(
     schoolPinCode: { type: String, required: true, trim: true },  
     schoolType: {type: String,required: true,},
     status: {type: String,required: true,default: "pending",},
+    agree:{type:Boolean,default:true},
     establishedYear:{type:String,required:true},
     website: { type: String, trim: true },
     description: { type: String, trim: true },
