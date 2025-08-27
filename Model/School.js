@@ -15,7 +15,7 @@ const schoolSchema = new mongoose.Schema(
     schoolType: {type: String,required: true,},
     status: {type: String,required: true,default: "pending",},
     agree:{type:Boolean,default:true},
-    establishedYear:{type:String,required:true},
+    establishedYear:{type:String},
     website: { type: String, trim: true },
     description: { type: String, trim: true },
     schoolPhoto: { type: String, trim: true },

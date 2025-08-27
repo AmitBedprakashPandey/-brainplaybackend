@@ -11,6 +11,7 @@ const paymentRoutes = require('./routes/paymentRoutes');
 const postRoutes = require('./routes/postRoutes');
 const otpRoutes = require('./routes/OtpRoutes');
 const AuthRoutes = require('./routes/AuthRouter');
+const EnquiryRoutes = require('./routes/EnquiryRoutes');
 
 const app = express();
 
@@ -26,6 +27,7 @@ app.use('/api/schools', schoolRoutes);
 app.use('/api/payments', paymentRoutes);
 app.use('/api/news', postRoutes);
 app.use('/api/otp', otpRoutes);
+app.use('/api/enquiry', EnquiryRoutes);
 
 app.use('/api/mail', mailRoutes);
 

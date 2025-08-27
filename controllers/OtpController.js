@@ -59,6 +59,8 @@ exports.verifyOtp = async (req, res) => {
   try {
     const { username, otp, purpose } = req.body;
 
+    console.log(otp);
+    
     if (!username || !otp)
       return res.status(400).json({ error: "Username and OTP required" });
 

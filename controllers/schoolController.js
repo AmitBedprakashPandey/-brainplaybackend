@@ -3,10 +3,14 @@ const School = require("../Model/School");
 // CREATE School
 exports.createSchool = async (req, res) => {
   try {    
+    // console.log(req.body);
+    
     const school = new School(req.body);
     await School.create(school);
     res.status(201).json(school);
   } catch (err) {
+    console.log(err);
+    
     res.status(400).json({ error: err.message });
   }
 };
