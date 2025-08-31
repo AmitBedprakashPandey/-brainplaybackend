@@ -15,8 +15,8 @@ export const createEvents = async (req, res) => {
 // UPDATE Event
 export const updateEvents = async (req, res) => {
   try {
-    const { id } = req.body;
-    const updatedData = await EventSchema.findByIdAndUpdate(id, req.body, { new: true });
+    const { _id } = req.body;
+    const updatedData = await EventSchema.findByIdAndUpdate(_id, req.body, { new: true });
     if (!updatedData) return res.status(404).json({ error: "Event not found" });
     res.status(200).json(updatedData);
   } catch (err) {
@@ -28,7 +28,8 @@ export const updateEvents = async (req, res) => {
 // DELETE Event
 export const deleteEvents = async (req, res) => {
   try {
-    const { id } = req.body;
+    const { id } = req.params;
+
     const deletedData = await EventSchema.findByIdAndDelete(id);
     if (!deletedData) return res.status(404).json({ error: "Event not found" });
     res.status(200).json(deletedData);

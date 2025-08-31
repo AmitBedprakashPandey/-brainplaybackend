@@ -1,12 +1,14 @@
+import dotenv from "dotenv";
+dotenv.config();
 import OTP from "../Model/Otp.js";
 import bcrypt from "bcrypt";
 import nodemailer from "nodemailer";
 
 // Utility: Generate 6-digit OTP
 const transporter = nodemailer.createTransport({
-  host: process.env.SMPT_HOST,
+  host: process.env.SMTP_HOST,
   secure: true,
-  port: process.env.SMPT_PORT,
+  port: process.env.SMTP_PORT,
   auth: {
     user: process.env.EMAIL_USER,
     pass: process.env.EMAIL_PASS,

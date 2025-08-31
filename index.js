@@ -1,4 +1,5 @@
 import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
@@ -15,10 +16,8 @@ import AuthRoutes from "./routes/AuthRouter.js";
 import EnquiryRoutes from "./routes/EnquiryRoutes.js";
 import PhonePeRouter from "./routes/PhonePeRouter.js";
 
-dotenv.config();
 
 const app = express();
-
 // Enable CORS for all origins (you might want to restrict this in production)
 app.use(cors());
 

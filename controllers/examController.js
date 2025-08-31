@@ -16,7 +16,7 @@ export const createExam = async (req, res) => {
       exam.syllabusPdf = `data:${req.file.mimetype};base64,${pdfBase64}`;
     }
     await exam.save();
-    res.status(201).json(2);
+    res.status(201).json(exam);
   } catch (err) {
     console.log(err);
     res.status(400).json({ error: err.message });
@@ -34,19 +34,19 @@ export const getPdf = async (req, res) => {
     const buffer = Buffer.from(base64Data, "base64");
 
     res.setHeader("Content-Disposition", "attachment; filename=syllabus.pdf");
-    res.setHeader("Content-Type", "application/pdf");
+    res.setHeader("Content-Type", "application/pdf"); 
 
     res.send(buffer);
 
     const filePath = path.join(__dirname, "..", exam.syllabusPdf);
 
-    res.download(filePath, "syllabus.pdf", (err) => {
-      if (err) {
-        console.error("Error downloading file:", err);
-        res.status(500).json({ message: "Error downloading syllabus" });
-      }
-    });
-  } catch (error) {
+    // res.download(filePath, "syllabus.pdf", (err) => {
+    //   if (err) {
+    //     console.error("Error downloading file:", err);
+    //     res.status(500).json({ message: "Error downloading syllabus" });
+    //   }
+    // }); 
+  } catch (error) { 
     res.status(500).json({ message: error.message });
   }
 };
@@ -82,9 +82,9 @@ export const getExam = async (req, res) => {
 };
 
 // UPDATE Exam
-export const updateExam = async (req, res) => {
+export const updateExam = async (req, res) => { 
   try {
-    const exam = await Exam.findById(req.params.id);
+    const exam = await Exam.findById(req.params.id); 
     console.log(req.body.examType);
 
     if (!exam) return res.status(404).json({ message: "Exam not found" });

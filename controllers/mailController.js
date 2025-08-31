@@ -1,3 +1,5 @@
+import dotenv from "dotenv";
+dotenv.config();
 import nodemailer from "nodemailer";
 import Participant from "../Model/Participant.js";
 import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
@@ -5,13 +7,13 @@ import puppeteer from "puppeteer";
 
 // Email setup (Gmail example)
 const transporter = nodemailer.createTransport({
-  host: process.env.SMPT_HOST,
+  host: process.env.SMTP_HOST,
   secure: true,
-  port: process.env.SMPT_PORT,
+  port: process.env.SMTP_PORT,
   auth: {
     user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS
-  }
+    pass: process.env.EMAIL_PASS,
+  },
 });
 
 // Send and update DB helper
@@ -20,14 +22,14 @@ async function sendAndStoreMail(participant, subject, message, statusType) {
     from: `"BrainPlay Events" <${process.env.EMAIL_USER}>`,
     to: participant.emailAddress,
     subject,
-    text: message
+    text: message,
   });
 
   participant.mailHistory.push({
     subject,
     message,
     status: statusType,
-    sentAt: new Date()
+    sentAt: new Date(),
   });
 
   await participant.save();
@@ -36,19 +38,26 @@ async function sendAndStoreMail(participant, subject, message, statusType) {
 
 // Registration success email
 export const sendRegistrationEmail = async (participant) => {
-  const message = `Hello ${participant.fullName},\n\n` +
+  const message =
+    `Hello ${participant.fullName},\n\n` +
     `Thank you for registering for BrainPlay Events! We’re excited to see you participate.\n\n` +
     `Best regards,\nBrainPlay Team`;
-  return sendAndStoreMail(participant, "BrainPlay Registration Confirmation", message);
+  return sendAndStoreMail(
+    participant,
+    "BrainPlay Registration Confirmation",
+    message
+  );
 };
 
 // Cancel email
 export const sendCancelEmail = async (req, res) => {
   try {
     const participant = await Participant.findById(req.params.id);
-    if (!participant) return res.status(404).json({ error: "Participant not found" });
+    if (!participant)
+      return res.status(404).json({ error: "Participant not found" });
 
-    const message = `Hello ${participant.fullName},\n\n` +
+    const message =
+      `Hello ${participant.fullName},\n\n` +
       `We regret to inform you that your participation in BrainPlay Events has been canceled.\n\n` +
       `Best regards,\nBrainPlay Team`;
 
@@ -67,13 +76,19 @@ export const sendCancelEmail = async (req, res) => {
 export const sendRejectEmail = async (req, res) => {
   try {
     const participant = await Participant.findById(req.params.id);
-    if (!participant) return res.status(404).json({ error: "Participant not found" });
+    if (!participant)
+      return res.status(404).json({ error: "Participant not found" });
 
-    const message = `Hello ${participant.fullName},\n\n` +
+    const message =
+      `Hello ${participant.fullName},\n\n` +
       `We regret to inform you that your registration has been rejected.\n\n` +
       `Best regards,\nBrainPlay Team`;
 
-    await sendAndStoreMail(participant, "Registration Rejection Notice", message);
+    await sendAndStoreMail(
+      participant,
+      "Registration Rejection Notice",
+      message
+    );
 
     participant.status = "rejected";
     await participant.save();
@@ -88,9 +103,11 @@ export const sendRejectEmail = async (req, res) => {
 export const sendPostponeEmail = async (req, res) => {
   try {
     const participant = await Participant.findById(req.params.id);
-    if (!participant) return res.status(404).json({ error: "Participant not found" });
+    if (!participant)
+      return res.status(404).json({ error: "Participant not found" });
 
-    const message = `Hello ${participant.fullName},\n\n` +
+    const message =
+      `Hello ${participant.fullName},\n\n` +
       `We want to inform you that the event has been postponed. We’ll update you with the new date soon.\n\n` +
       `Best regards,\nBrainPlay Team`;
 
@@ -106,15 +123,23 @@ export const sendPostponeEmail = async (req, res) => {
 export const bulkPostponeEmail = async (req, res) => {
   try {
     const participants = await Participant.find();
-    if (participants.length === 0) return res.status(404).json({ error: "No participants found" });
+    if (participants.length === 0)
+      return res.status(404).json({ error: "No participants found" });
 
     const message = `Hello,\n\nWe want to inform you that the event has been postponed. We’ll update you with the new date soon.\n\nBest regards,\nBrainPlay Team`;
 
     for (let p of participants) {
-      await sendAndStoreMail(p, "Event Postponement Notice", message, "postpone");
+      await sendAndStoreMail(
+        p,
+        "Event Postponement Notice",
+        message,
+        "postpone"
+      );
     }
 
-    res.json({ message: `Postpone emails sent to ${participants.length} participants` });
+    res.json({
+      message: `Postpone emails sent to ${participants.length} participants`,
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -123,8 +148,11 @@ export const bulkPostponeEmail = async (req, res) => {
 // Bulk Cancel
 export const bulkCancelEmail = async (req, res) => {
   try {
-    const participants = await Participant.find({ status: { $ne: "canceled" } });
-    if (participants.length === 0) return res.status(404).json({ error: "No participants to cancel" });
+    const participants = await Participant.find({
+      status: { $ne: "canceled" },
+    });
+    if (participants.length === 0)
+      return res.status(404).json({ error: "No participants to cancel" });
 
     const message = `Hello,\n\nWe regret to inform you that your participation in BrainPlay Events has been canceled.\n\nBest regards,\nBrainPlay Team`;
 
@@ -134,19 +162,14 @@ export const bulkCancelEmail = async (req, res) => {
       await p.save();
     }
 
-    res.json({ message: `Cancel emails sent to ${participants.length} participants` });
+    res.json({
+      message: `Cancel emails sent to ${participants.length} participants`,
+    });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
 
-// Test email
-const mailOptions = {
-  from: process.env.EMAIL_USER,
-  to: "kumartechinfo92@gmail.com",
-  subject: "Test Email from Node.js",
-  text: "This is 456252 OTP"
-};
 
 export const testmail = async (req, res) => {
   try {
@@ -157,23 +180,22 @@ export const testmail = async (req, res) => {
       customer: "Amit Pandey",
       items: [
         { name: "Product A", qty: 2, price: 500 },
-        { name: "Product B", qty: 1, price: 1200 }
-      ]
+        { name: "Product B", qty: 1, price: 1200 },
+      ],
     };
 
     // 1. Generate HTML
     const html = generateInvoiceHTML(invoiceData);
 
     // 2. Convert to PDF
- const browser = await puppeteer.launch();
+    const browser = await puppeteer.launch();
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "networkidle0" });
     const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
     await browser.close();
 
-
     // 4. Send Email
-await transporter.sendMail({
+    await transporter.sendMail({
       from: `"Your Company" <${process.env.EMAIL_USER}>`,
       to: "kumartechinfo92@gmail.com",
       subject: "Invoice PDF",
@@ -182,9 +204,9 @@ await transporter.sendMail({
         {
           filename: "invoice.pdf",
           content: pdfBuffer,
-          contentType: "application/pdf"
-        }
-      ]
+          contentType: "application/pdf",
+        },
+      ],
     });
 
     res.send("Invoice sent successfully!");
