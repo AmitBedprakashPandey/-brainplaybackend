@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from "mongoose";
 
 const blacklistedTokenSchema = new mongoose.Schema({
   token: { type: String, required: true, unique: true },
@@ -8,4 +8,4 @@ const blacklistedTokenSchema = new mongoose.Schema({
 // TTL index to auto-remove expired blacklisted tokens
 blacklistedTokenSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
-module.exports = mongoose.model('BlacklistedToken', blacklistedTokenSchema);
+export default mongoose.model("BlacklistedToken", blacklistedTokenSchema);

@@ -1,8 +1,9 @@
-const express = require("express");
-const controller = require("../controllers/participantController");
+import express from "express";
+import * as controller from "../controllers/participantController.js";
+import apiVerify from "../controllers/MildelwarController/apiKeyMiddleware.js";
+import { verifyToken as authVerify } from "../controllers/MildelwarController/authMiddleware.js";
+
 const router = express.Router();
-const apiVerify = require("../controllers/MildelwarController/apiKeyMiddleware");
-const authVerify = require("../controllers/MildelwarController/authMiddleware").verifyToken;
 
 router.post("/save", apiVerify, controller.registerParticipant);
 
@@ -12,4 +13,4 @@ router.put("/:id", authVerify, controller.updateParticipant);
 router.delete("/:id", authVerify, controller.deleteParticipant);
 router.patch("/status/:id", authVerify, controller.upateStatusParticipant);
 
-module.exports = router;
+export default router;

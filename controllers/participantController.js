@@ -1,6 +1,7 @@
-const sharp = require("sharp");
-const Participant = require("../Model/Participant");
-// Compress & Base64 conversion function (same as before)
+import sharp from "sharp";
+import Participant from "../Model/Participant.js";
+
+// Compress & Base64 conversion function
 async function bufferToBase64Max600KB(buffer, format) {
   let quality = 100;
   let outputBuffer = await sharp(buffer)
@@ -20,42 +21,35 @@ async function bufferToBase64Max600KB(buffer, format) {
 }
 
 // CREATE & AUTO EMAIL
-exports.registerParticipant = async (req, res) => {
+export const registerParticipant = async (req, res) => {
   try {
-    // Create participant
-    
     console.log(req.body);
-    
-    const newData= new Participant(req.body)
-
+    const newData = new Participant(req.body);
     await Participant.create(req.body);
-    
     res.status(201).json(newData);
-    } catch (err) {
-      console.log(err);
-      
+  } catch (err) {
+    console.log(err);
     res.status(400).json({ error: err.message });
   }
 };
 
 // READ - Get all
-exports.getParticipants = async (req, res) => {
+export const getParticipants = async (req, res) => {
   try {
     const participants = await Participant.find();
-    
     res.json(participants);
   } catch (err) {
-    
     res.status(500).json({ error: err.message });
   }
 };
 
 // READ - Get single
-exports.getParticipant = async (req, res) => {
+export const getParticipant = async (req, res) => {
   try {
     const participant = await Participant.findById(req.params.id);
-    if (!participant)
+    if (!participant) {
       return res.status(404).json({ error: "Participant not found" });
+    }
     res.json(participant);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -63,16 +57,16 @@ exports.getParticipant = async (req, res) => {
 };
 
 // UPDATE
-exports.updateParticipant = async (req, res) => {
+export const updateParticipant = async (req, res) => {
   try {
-   
-    const updated = await Participant.findByIdAndUpdate(req.body._id,
+    const updated = await Participant.findByIdAndUpdate(
+      req.body._id,
       req.body,
       { new: true }
     );
-    if (!updated)
+    if (!updated) {
       return res.status(404).json({ error: "Participant not found" });
-
+    }
     res.json(updated);
   } catch (err) {
     res.status(400).json({ error: err.message });
@@ -80,11 +74,12 @@ exports.updateParticipant = async (req, res) => {
 };
 
 // DELETE
-exports.deleteParticipant = async (req, res) => {
+export const deleteParticipant = async (req, res) => {
   try {
     const deleted = await Participant.findByIdAndDelete(req.params.id);
-    if (!deleted)
+    if (!deleted) {
       return res.status(404).json({ error: "Participant not found" });
+    }
     res.json({ message: "Participant deleted successfully" });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -92,40 +87,42 @@ exports.deleteParticipant = async (req, res) => {
 };
 
 // CANCEL
-exports.cancelParticipant = async (req, res) => {
+export const cancelParticipant = async (req, res) => {
   try {
     const participant = await Participant.findByIdAndUpdate(
       req.params.id,
       { status: "canceled" },
       { new: true }
     );
-    if (!participant)
+    if (!participant) {
       return res.status(404).json({ error: "Participant not found" });
+    }
     res.json({ message: "Participant canceled", data: participant });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
 
-// REJECT
-exports.upateStatusParticipant = async (req, res) => {
+// REJECT / STATUS UPDATE
+export const upateStatusParticipant = async (req, res) => {
   try {
-    const {status,reason} = req.body
-    
+    const { status, reason } = req.body;
     const participant = await Participant.findByIdAndUpdate(
       req.params.id,
-      { status:status,reason:reason },
+      { status, reason },
       { new: true }
     );
-    if (!participant)
+    if (!participant) {
       return res.status(404).json({ error: "Participant not found" });
+    }
     res.json(participant);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
 
-exports.getParticipantsForDashboard = async (req, res) => {
+// Dashboard
+export const getParticipantsForDashboard = async (req, res) => {
   try {
     const participants = await Participant.find();
     res.json(participants);
@@ -134,6 +131,7 @@ exports.getParticipantsForDashboard = async (req, res) => {
   }
 };
 
-exports.testmail=async(req,res)=>{
-  return
-}
+// Test mail
+export const testmail = async (req, res) => {
+  return;
+};

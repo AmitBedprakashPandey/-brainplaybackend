@@ -1,7 +1,8 @@
-const express = require("express");
+import express from "express";
+import * as authController from "../controllers/AuthController.js";
+import { verifyToken } from "../controllers/MildelwarController/authMiddleware.js";
+
 const router = express.Router();
-const authController = require("../controllers/AuthController");
-const { verifyToken } = require("../controllers/MildelwarController/authMiddleware");
 
 // Public routes
 router.post("/register", authController.register);
@@ -12,4 +13,4 @@ router.post("/verify-otp-reset", authController.verifyOTPAndReset);
 // Protected route (for logout if you want server check)
 router.post("/logout", verifyToken, authController.logout);
 
-module.exports = router;
+export default router;

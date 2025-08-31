@@ -1,7 +1,7 @@
-const Payment = require("../Model/Payment");
+import Payment from "../Model/Payment.js";
 
 // CREATE Payment
-exports.createPayment = async (req, res) => {
+export const createPayment = async (req, res) => {
   try {
     const payment = new Payment(req.body);
     await payment.save();
@@ -15,7 +15,7 @@ exports.createPayment = async (req, res) => {
 };
 
 // READ - Get all payments
-exports.getPayments = async (req, res) => {
+export const getPayments = async (req, res) => {
   try {
     const payments = await Payment.find();
     res.json(payments);
@@ -25,7 +25,7 @@ exports.getPayments = async (req, res) => {
 };
 
 // READ - Get single payment
-exports.getPayment = async (req, res) => {
+export const getPayment = async (req, res) => {
   try {
     const payment = await Payment.findById(req.params.id);
     if (!payment) return res.status(404).json({ error: "Payment not found" });
@@ -36,7 +36,7 @@ exports.getPayment = async (req, res) => {
 };
 
 // UPDATE Payment
-exports.updatePayment = async (req, res) => {
+export const updatePayment = async (req, res) => {
   try {
     const updated = await Payment.findByIdAndUpdate(
       req.params.id,
@@ -51,7 +51,7 @@ exports.updatePayment = async (req, res) => {
 };
 
 // DELETE Payment
-exports.deletePayment = async (req, res) => {
+export const deletePayment = async (req, res) => {
   try {
     const deleted = await Payment.findByIdAndDelete(req.params.id);
     if (!deleted) return res.status(404).json({ error: "Payment not found" });
@@ -62,7 +62,7 @@ exports.deletePayment = async (req, res) => {
 };
 
 // Get payments by status
-exports.getPaymentsByStatus = async (req, res) => {
+export const getPaymentsByStatus = async (req, res) => {
   try {
     const { status } = req.params;
     const payments = await Payment.find({ status });
@@ -73,7 +73,7 @@ exports.getPaymentsByStatus = async (req, res) => {
 };
 
 // Get payments by student
-exports.getPaymentsByStudent = async (req, res) => {
+export const getPaymentsByStudent = async (req, res) => {
   try {
     const { studentId } = req.params;
     const payments = await Payment.find({ studentId });
@@ -84,7 +84,7 @@ exports.getPaymentsByStudent = async (req, res) => {
 };
 
 // Get payments by school
-exports.getPaymentsBySchool = async (req, res) => {
+export const getPaymentsBySchool = async (req, res) => {
   try {
     const { schoolId } = req.params;
     const payments = await Payment.find({ schoolId });

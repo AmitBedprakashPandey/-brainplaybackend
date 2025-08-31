@@ -1,17 +1,21 @@
-require("dotenv").config();
-const express = require('express');
-const cors = require('cors');
-const mongoose = require('mongoose');
-const participantRoutes = require('./routes/participantRoutes');
-const mailRoutes = require('./routes/mailRoutes');
-const examRoutes = require('./routes/examRoutes');
-const eventRoutes = require('./routes/EventsRoutes');
-const schoolRoutes = require('./routes/schoolRoutes');
-const paymentRoutes = require('./routes/paymentRoutes');
-const postRoutes = require('./routes/postRoutes');
-const otpRoutes = require('./routes/OtpRoutes');
-const AuthRoutes = require('./routes/AuthRouter');
-const EnquiryRoutes = require('./routes/EnquiryRoutes');
+import dotenv from "dotenv";
+import express from "express";
+import cors from "cors";
+import mongoose from "mongoose";
+
+import participantRoutes from "./routes/participantRoutes.js";
+import mailRoutes from "./routes/mailRoutes.js";
+import examRoutes from "./routes/examRoutes.js";
+import eventRoutes from "./routes/EventsRoutes.js";
+import schoolRoutes from "./routes/schoolRoutes.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
+import postRoutes from "./routes/postRoutes.js";
+import otpRoutes from "./routes/OtpRoutes.js";
+import AuthRoutes from "./routes/AuthRouter.js";
+import EnquiryRoutes from "./routes/EnquiryRoutes.js";
+import PhonePeRouter from "./routes/PhonePeRouter.js";
+
+dotenv.config();
 
 const app = express();
 
@@ -30,6 +34,7 @@ app.use('/api/otp', otpRoutes);
 app.use('/api/enquiry', EnquiryRoutes);
 
 app.use('/api/mail', mailRoutes);
+app.use('/api/phonepe',PhonePeRouter)
 
 mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log('✅ MongoDB connected'))

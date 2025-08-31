@@ -1,14 +1,13 @@
-const express = require('express');
-const controller = require('../controllers/EventController');
+import express from "express";
+import * as controller from "../controllers/EventController.js";
+import apiKeyAuth from "../controllers/MildelwarController/apiKeyMiddleware.js";
+
 const router = express.Router();
-const apiKeyAuth = require('../controllers/MildelwarController/apiKeyMiddleware');
 
+router.post("/", controller.createEvents);
+router.get("/", controller.fetchEvents);
+router.put("/:id", controller.updateEvents);
+router.delete("/:id", controller.deleteEvents);
+router.get("/get", apiKeyAuth, controller.fetchEventsForWeb);
 
-router.post('/', controller.createEvents);
-router.get('/', controller.fetchEvents);
-router.put('/:id', controller.updateEvents);
-router.delete('/:id', controller.deleteEvents);
-router.get('/get', apiKeyAuth, controller.fetchEventsForWeb); 
-
-
-module.exports = router;
+export default router;

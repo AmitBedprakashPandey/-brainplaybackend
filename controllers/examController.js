@@ -1,40 +1,43 @@
-const Exam = require("../Model/Exam");
-const fs = require("fs");
-const path = require("path");
+import Exam from "../Model/Exam.js";
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
+
+// Fix __dirname in ESM
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 // CREATE Exam
-exports.createExam = async (req, res) => {
+export const createExam = async (req, res) => {
   try {
     const exam = new Exam(req.body);
     if (req.file) {
-       const pdfBase64 = req.file.buffer.toString("base64");
+      const pdfBase64 = req.file.buffer.toString("base64");
       exam.syllabusPdf = `data:${req.file.mimetype};base64,${pdfBase64}`;
     }
-    await exam.save();    
+    await exam.save();
     res.status(201).json(2);
   } catch (err) {
     console.log(err);
-
     res.status(400).json({ error: err.message });
   }
 };
 
-exports.getPdf = async (req, res) => {
+export const getPdf = async (req, res) => {
   try {
     const exam = await Exam.findById(req.params.id);
     if (!exam.syllabusPdf) {
       return res.status(404).json({ message: "Syllabus not found" });
     }
-    const base64Data = exam.syllabusPdf.split(",")[1];
-     const buffer = Buffer.from(base64Data, "base64");
 
-      res.setHeader("Content-Disposition", "attachment; filename=syllabus.pdf");
+    const base64Data = exam.syllabusPdf.split(",")[1];
+    const buffer = Buffer.from(base64Data, "base64");
+
+    res.setHeader("Content-Disposition", "attachment; filename=syllabus.pdf");
     res.setHeader("Content-Type", "application/pdf");
 
-      // Send PDF buffer
     res.send(buffer);
-    
-    // absolute file path
+
     const filePath = path.join(__dirname, "..", exam.syllabusPdf);
 
     res.download(filePath, "syllabus.pdf", (err) => {
@@ -49,7 +52,7 @@ exports.getPdf = async (req, res) => {
 };
 
 // READ - Get all exams
-exports.getExams = async (req, res) => {
+export const getExams = async (req, res) => {
   try {
     const exams = await Exam.find();
     res.json(exams);
@@ -58,7 +61,7 @@ exports.getExams = async (req, res) => {
   }
 };
 
-exports.getAllExamsForWeb = async (req, res) => {
+export const getAllExamsForWeb = async (req, res) => {
   try {
     const exams = await Exam.find();
     res.json(exams);
@@ -68,7 +71,7 @@ exports.getAllExamsForWeb = async (req, res) => {
 };
 
 // READ - Get single exam
-exports.getExam = async (req, res) => {
+export const getExam = async (req, res) => {
   try {
     const exam = await Exam.findById(req.params.id);
     if (!exam) return res.status(404).json({ error: "Exam not found" });
@@ -79,23 +82,20 @@ exports.getExam = async (req, res) => {
 };
 
 // UPDATE Exam
-exports.updateExam = async (req, res) => {
+export const updateExam = async (req, res) => {
   try {
     const exam = await Exam.findById(req.params.id);
-
     console.log(req.body.examType);
-    
+
     if (!exam) return res.status(404).json({ message: "Exam not found" });
 
-    // If new file uploaded, delete old one
-    if (req.file) {      
-        // Replace PDF with new Base64
+    if (req.file) {
       const pdfBase64 = req.file.buffer.toString("base64");
-      req.body.syllabusPdf = `data:${req.file.mimetype};base64,${pdfBase64}`;    
+      req.body.syllabusPdf = `data:${req.file.mimetype};base64,${pdfBase64}`;
     }
 
-    const updated = await Exam.findByIdAndUpdate(req.params.id, req.body, {new: true,});
-    
+    const updated = await Exam.findByIdAndUpdate(req.params.id, req.body, { new: true });
+
     if (!updated) return res.status(404).json({ error: "Exam not found" });
     res.json(updated);
   } catch (err) {
@@ -104,12 +104,11 @@ exports.updateExam = async (req, res) => {
 };
 
 // DELETE Exam
-exports.deleteExam = async (req, res) => {
+export const deleteExam = async (req, res) => {
   try {
     const exam = await Exam.findById(req.params.id);
     if (!exam) return res.status(404).json({ message: "Exam not found" });
 
-    // Delete PDF file if exists
     if (exam.syllabusPdf) {
       const filePath = path.join(__dirname, "..", exam.syllabusPdf);
       fs.unlink(filePath, (err) => {
@@ -126,7 +125,7 @@ exports.deleteExam = async (req, res) => {
 };
 
 // Get exams by category
-exports.getExamsByCategory = async (req, res) => {
+export const getExamsByCategory = async (req, res) => {
   try {
     const { category } = req.params;
     const exams = await Exam.find({ category });
@@ -137,7 +136,7 @@ exports.getExamsByCategory = async (req, res) => {
 };
 
 // Get published exams
-exports.getPublishedExams = async (req, res) => {
+export const getPublishedExams = async (req, res) => {
   try {
     const exams = await Exam.find({ status: "published" });
     res.json(exams);

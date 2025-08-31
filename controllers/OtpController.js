@@ -1,9 +1,8 @@
-const OTP = require("../Model/Otp");
-const bcrypt = require("bcrypt");
-const nodemailer = require("nodemailer");
+import OTP from "../Model/Otp.js";
+import bcrypt from "bcrypt";
+import nodemailer from "nodemailer";
 
 // Utility: Generate 6-digit OTP
-
 const transporter = nodemailer.createTransport({
   host: process.env.SMPT_HOST,
   secure: true,
@@ -18,7 +17,7 @@ const generateOtp = () =>
   Math.floor(100000 + Math.random() * 900000).toString();
 
 // Send OTP
-exports.sendOtp = async (req, res) => {
+export const sendOtp = async (req, res) => {
   try {
     const { username, purpose } = req.body;
 
@@ -55,12 +54,10 @@ exports.sendOtp = async (req, res) => {
 };
 
 // Verify OTP
-exports.verifyOtp = async (req, res) => {
+export const verifyOtp = async (req, res) => {
   try {
     const { username, otp, purpose } = req.body;
 
-    console.log(otp);
-    
     if (!username || !otp)
       return res.status(400).json({ error: "Username and OTP required" });
 
@@ -77,17 +74,20 @@ exports.verifyOtp = async (req, res) => {
       subject: `✅ ${username}, your verification is complete!`,
       text: `Hi ${username}, your account has been successfully verified. Welcome aboard!`,
       html: `
-    <p>Hi ${username},</p>
-    <p>Your account has been successfully verified.</p>
-    <p>We’re excited to have you on board!</p>
-    <br/>
-    <small>If this wasn't you, please contact our support team immediately.</small>
-  `,
+        <p>Hi ${username},</p>
+        <p>Your account has been successfully verified.</p>
+        <p>We’re excited to have you on board!</p>
+        <br/>
+        <small>If this wasn't you, please contact our support team immediately.</small>
+      `,
     };
-    await new Promise((resolve) => setTimeout(resolve, 5000)); // 2-second delay
+
+    await new Promise((resolve) => setTimeout(resolve, 5000)); // 5-second delay
     await transporter.sendMail(mailOptions);
+
     // OTP verified → delete record
     await OTP.deleteOne({ _id: record._id });
+
     res.json({ message: "OTP verified successfully" });
   } catch (err) {
     console.error(err);

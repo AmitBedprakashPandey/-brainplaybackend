@@ -1,22 +1,19 @@
-const School = require("../Model/School");
+import School from "../Model/School.js";
 
 // CREATE School
-exports.createSchool = async (req, res) => {
-  try {    
-    // console.log(req.body);
-    
+export const createSchool = async (req, res) => {
+  try {
     const school = new School(req.body);
-    await School.create(school);
+    await school.save(); // save instance directly
     res.status(201).json(school);
   } catch (err) {
-    console.log(err);
-    
+    console.error(err);
     res.status(400).json({ error: err.message });
   }
 };
 
 // READ - Get all schools
-exports.getSchools = async (req, res) => {
+export const getSchools = async (req, res) => {
   try {
     const schools = await School.find();
     res.json(schools);
@@ -26,7 +23,7 @@ exports.getSchools = async (req, res) => {
 };
 
 // READ - Get single school
-exports.getSchool = async (req, res) => {
+export const getSchool = async (req, res) => {
   try {
     const school = await School.findById(req.params.id);
     if (!school) return res.status(404).json({ error: "School not found" });
@@ -37,13 +34,9 @@ exports.getSchool = async (req, res) => {
 };
 
 // UPDATE School
-exports.updateSchool = async (req, res) => {
+export const updateSchool = async (req, res) => {
   try {
-    const updated = await School.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
+    const updated = await School.findByIdAndUpdate(req.params.id, req.body, { new: true });
     if (!updated) return res.status(404).json({ error: "School not found" });
     res.json(updated);
   } catch (err) {
@@ -52,7 +45,7 @@ exports.updateSchool = async (req, res) => {
 };
 
 // DELETE School
-exports.deleteSchool = async (req, res) => {
+export const deleteSchool = async (req, res) => {
   try {
     const deleted = await School.findByIdAndDelete(req.params.id);
     if (!deleted) return res.status(404).json({ error: "School not found" });
@@ -63,7 +56,7 @@ exports.deleteSchool = async (req, res) => {
 };
 
 // Get schools by status
-exports.getSchoolsByStatus = async (req, res) => {
+export const getSchoolsByStatus = async (req, res) => {
   try {
     const { status } = req.params;
     const schools = await School.find({ status });
@@ -74,7 +67,7 @@ exports.getSchoolsByStatus = async (req, res) => {
 };
 
 // Get active schools
-exports.getActiveSchools = async (req, res) => {
+export const getActiveSchools = async (req, res) => {
   try {
     const schools = await School.find({ status: "active" });
     res.json(schools);

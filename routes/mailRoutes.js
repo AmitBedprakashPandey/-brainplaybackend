@@ -1,12 +1,13 @@
-const express = require('express');
+import express from "express";
+import * as mailController from "../controllers/mailController.js";
+
 const router = express.Router();
-const mailController = require('../controllers/mailController');
 
-router.post('/:id/cancel', mailController.sendCancelEmail);
-router.post('/:id/reject', mailController.sendRejectEmail);
-router.post('/:id/postpone', mailController.sendPostponeEmail);
-router.get("/test",mailController.testmail)
-router.post('/bulk/cancel', mailController.bulkCancelEmail);
-router.post('/bulk/postpone', mailController.bulkPostponeEmail);
+router.post("/:id/cancel", mailController.sendCancelEmail);
+router.post("/:id/reject", mailController.sendRejectEmail);
+router.post("/:id/postpone", mailController.sendPostponeEmail);
+router.get("/test", mailController.testmail);
+router.post("/bulk/cancel", mailController.bulkCancelEmail);
+router.post("/bulk/postpone", mailController.bulkPostponeEmail);
 
-module.exports = router;
+export default router;

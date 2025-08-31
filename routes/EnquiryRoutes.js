@@ -1,14 +1,14 @@
-const express = require('express');
-const controller = require('../controllers/EnquiryController');
+import express from "express";
+import {createEnquiry,deleteEnquiry,fetchEnquiry,updateEnquiry} from "../controllers/EnquiryController.js";
+import apiKeyAuth from "../controllers/MildelwarController/apiKeyMiddleware.js";
+
 const router = express.Router();
-const apiKeyAuth = require('../controllers/MildelwarController/apiKeyMiddleware');
 
-router.post('/save', apiKeyAuth, controller.createEnquiry);
+router.post("/save", apiKeyAuth,createEnquiry);
 
-router.post('/', controller.createEnquiry);
-router.get('/', controller.fetchEnquiry);
-router.put('/:id', controller.updateEnquiry);
-router.delete('/:id', controller.deleteEnquiry);
+router.post("/", createEnquiry);
+router.get("/", fetchEnquiry);
+router.put("/:id", updateEnquiry);
+router.delete("/:id", deleteEnquiry);
 
-
-module.exports = router;
+export default router;

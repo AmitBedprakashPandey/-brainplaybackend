@@ -1,19 +1,18 @@
-const Post = require("../Model/Post");
+import Post from "../Model/Post.js";
 
 // CREATE Post
-exports.createPost = async (req, res) => {
-  try {    
-    const post = new Post(req.body); 
-   await  Post.create(post)
+export const createPost = async (req, res) => {
+  try {
+    const post = new Post(req.body);
+    await Post.create(post);
     res.status(201).json(post);
   } catch (err) {
-    
     res.status(400).json({ error: err.message });
   }
 };
 
 // READ - Get all posts
-exports.getPosts = async (req, res) => {
+export const getPosts = async (req, res) => {
   try {
     const posts = await Post.find();
     res.json(posts);
@@ -22,9 +21,10 @@ exports.getPosts = async (req, res) => {
   }
 };
 
-exports.getPostsByStatus = async (req, res) => {
+// Get posts by status = active
+export const getPostsByStatus = async (req, res) => {
   try {
-    const posts = await Post.find({status : "active"});
+    const posts = await Post.find({ status: "active" });
     res.json(posts);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -32,7 +32,7 @@ exports.getPostsByStatus = async (req, res) => {
 };
 
 // READ - Get single post
-exports.getPost = async (req, res) => {
+export const getPost = async (req, res) => {
   try {
     const post = await Post.findById(req.params.id);
     if (!post) return res.status(404).json({ error: "Post not found" });
@@ -43,14 +43,9 @@ exports.getPost = async (req, res) => {
 };
 
 // UPDATE Post
-exports.updatePost = async (req, res) => {
+export const updatePost = async (req, res) => {
   try {
-    
-    const updated = await Post.findByIdAndUpdate(
-      req.params.id,
-      req.body,
-      { new: true }
-    );
+    const updated = await Post.findByIdAndUpdate(req.params.id, req.body, { new: true });
     if (!updated) return res.status(404).json({ error: "Post not found" });
     res.json(updated);
   } catch (err) {
@@ -59,7 +54,7 @@ exports.updatePost = async (req, res) => {
 };
 
 // DELETE Post
-exports.deletePost = async (req, res) => {
+export const deletePost = async (req, res) => {
   try {
     const deleted = await Post.findByIdAndDelete(req.params.id);
     if (!deleted) return res.status(404).json({ error: "Post not found" });
@@ -70,7 +65,7 @@ exports.deletePost = async (req, res) => {
 };
 
 // Get posts by category
-exports.getPostsByCategory = async (req, res) => {
+export const getPostsByCategory = async (req, res) => {
   try {
     const { category } = req.params;
     const posts = await Post.find({ category });
@@ -81,7 +76,7 @@ exports.getPostsByCategory = async (req, res) => {
 };
 
 // Get featured posts
-exports.getFeaturedPosts = async (req, res) => {
+export const getFeaturedPosts = async (req, res) => {
   try {
     const posts = await Post.find({ featured: true });
     res.json(posts);
@@ -91,7 +86,7 @@ exports.getFeaturedPosts = async (req, res) => {
 };
 
 // Get active posts
-exports.getActivePosts = async (req, res) => {
+export const getActivePosts = async (req, res) => {
   try {
     const posts = await Post.find({ status: "active" });
     res.json(posts);
@@ -101,7 +96,7 @@ exports.getActivePosts = async (req, res) => {
 };
 
 // Increment view count
-exports.incrementViewCount = async (req, res) => {
+export const incrementViewCount = async (req, res) => {
   try {
     const post = await Post.findByIdAndUpdate(
       req.params.id,

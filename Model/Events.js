@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const EventSchema = new mongoose.Schema(
   {
@@ -9,37 +9,23 @@ const EventSchema = new mongoose.Schema(
     endDate: { type: String, required: true, default: "" },
     registrationDeadline: { type: String, required: true, default: "" },
     venue: { type: String, required: true, default: "" },
-
     price: { type: Number, default: null },
-
     eventImage: { type: String, default: "" },
     organizer: { type: String, required: true, default: "" },
     organizerEmail: { type: String, required: true, default: "" },
-    requirements: { type: String,  },
-    prizes: { type: String,  },
+    requirements: { type: String },
+    prizes: { type: String },
     status: {
-      type: String,      
+      type: String,
       required: true,
       default: "upcoming",
     },
-    
-    
     ageGroups: { type: [String], default: [] },
-    participationType: {
-      type: String,    
-      default: "individual",
-    },
-    genderRestriction: {
-      type: String,      
-      default: "both",
-    },
+    participationType: { type: String, default: "individual" },
+    genderRestriction: { type: String, default: "both" },
     sportsCategory: { type: String, default: "" },
   },
   { timestamps: true }
 );
 
-
-
-module.exports = mongoose.model("Events", EventSchema);
-
-
+export default mongoose.model("Events", EventSchema);

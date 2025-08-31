@@ -1,4 +1,4 @@
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const participantSchema = new mongoose.Schema(
   {
@@ -17,7 +17,7 @@ const participantSchema = new mongoose.Schema(
     fatherPhone: { type: String },
     motherPhone: { type: String },
     email: { type: String, required: true, unique: true },
-    gender: { type: String,required: true },
+    gender: { type: String, required: true },
     schoolId: { type: String },
     schoolName: { type: String, required: true },
     principalName: { type: String },
@@ -29,14 +29,17 @@ const participantSchema = new mongoose.Schema(
     schoolState: { type: String },
     schoolPinCode: { type: String },
     profilePhotoBase64: { type: String, default: null },
-    sportsEvents: {type:[]},
-    examsEvents: {type:[]},
+    sportsEvents: { type: [] },
+    examsEvents: { type: [] },
+    type: { type: String, required: true, default: "school" },
+    initituteName: { type: String },
+    intituteHead: { type: String },
     classStandard: { type: String, required: true },
     status: { type: String, default: "pending" },
-    reason: { type: String, },
+    reason: { type: String },
     agree: { type: Boolean, default: false },
   },
   { timestamps: true }
 );
 
-module.exports = mongoose.model("Participant", participantSchema);
+export default mongoose.model("Participant", participantSchema);

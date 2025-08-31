@@ -1,11 +1,13 @@
-const mongoose = require('mongoose');
-const bcrypt = require('bcrypt');
+import mongoose from 'mongoose';
+import bcrypt from 'bcrypt';
 
-const userSchema = new mongoose.Schema({
+const { Schema, model } = mongoose;
+
+const userSchema = new Schema({
   username: { type: String, required: true, unique: true },
   password: { type: String, required: true },
-  role: { type: String, enum: ['admin', 'staff'],required:true, default: 'staff' },
-  createdAt: { type: Date, default: Date.now },  
+  role: { type: String, enum: ['admin', 'staff'], required: true, default: 'staff' },
+  createdAt: { type: Date, default: Date.now },
 });
 
 // Hash password before saving
@@ -21,4 +23,4 @@ userSchema.methods.comparePassword = async function (candidatePassword) {
   return bcrypt.compare(candidatePassword, this.password);
 };
 
-module.exports = mongoose.model('User', userSchema);
+export default model('User', userSchema);

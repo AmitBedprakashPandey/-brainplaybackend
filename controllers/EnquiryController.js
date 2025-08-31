@@ -1,11 +1,9 @@
-const EnquiryModel = require("../Model/EnquiryForm");
+import EnquiryModel from "../Model/EnquiryForm.js";
 
 // Create Enquiry
-exports.createEnquiry = async (req, res) => {
+export const createEnquiry = async (req, res) => {
   try {
-
     console.log(req.body);
-    
     const newData = await EnquiryModel.create(req.body);
     return res.status(201).json({
       success: true,
@@ -23,7 +21,7 @@ exports.createEnquiry = async (req, res) => {
 };
 
 // Update Enquiry
-exports.updateEnquiry = async (req, res) => {
+export const updateEnquiry = async (req, res) => {
   try {
     const { id } = req.params;
     const updatedData = await EnquiryModel.findByIdAndUpdate(id, req.body, { new: true });
@@ -51,7 +49,7 @@ exports.updateEnquiry = async (req, res) => {
 };
 
 // Delete Enquiry
-exports.deleteEnquiry = async (req, res) => {
+export const deleteEnquiry = async (req, res) => {
   try {
     const { id } = req.params;
     const deletedData = await EnquiryModel.findByIdAndDelete(id);
@@ -79,7 +77,7 @@ exports.deleteEnquiry = async (req, res) => {
 };
 
 // Fetch All Enquiries
-exports.fetchEnquiry = async (req, res) => {
+export const fetchEnquiry = async (req, res) => {
   try {
     const data = await EnquiryModel.find();
     return res.status(200).json({
