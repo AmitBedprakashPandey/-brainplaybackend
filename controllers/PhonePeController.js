@@ -10,8 +10,6 @@ import { randomUUID } from "crypto";
 const clientId = "TEST-M23HEGWJ32YKO_25083";
 const clientSecret = "YTJhNzA4YjEtOWE2Zi00ZDc4LTk4YzEtNjhiZWIwNDQ1MGY2";
 const clientVersion = 1;
-const BASE_URL = "https://api-preprod.phonepe.com/apis/pg-sandbox/pg/v1/pay";
-const NEXT_PUBLIC_BASE_URL = "http://localhost:3000";
 
 const client = StandardCheckoutClient.getInstance(
   clientId,
@@ -23,7 +21,7 @@ const client = StandardCheckoutClient.getInstance(
 export const createPayment = async (req, res) => {
   try {
     // Get amount from request, default to 100
-    const amount = req.body.amount ? Number(req.body.amount) : 100;
+    const {amount} = req.body
 
     if (isNaN(amount) || amount <= 0) {
       return res.status(400).json({ success: false, error: "Invalid amount" });
@@ -36,7 +34,7 @@ export const createPayment = async (req, res) => {
 
     const request = StandardCheckoutPayRequest.builder()
       .merchantOrderId(merchantOrderId)
-      .amount(amount)
+      .amount(amount * 100)
       .redirectUrl(redirectUrl)
       .metaInfo(metaInfo)
       .build();
@@ -54,6 +52,8 @@ export const createPayment = async (req, res) => {
 export const checkPaymentStatus = async (req, res) => {
   try {
     const { merchantOrderId } = req.params;
+    console.log(merchantOrderId);
+    
     const response = await client.getTransactionStatus(merchantOrderId);
 
     res.json(response);

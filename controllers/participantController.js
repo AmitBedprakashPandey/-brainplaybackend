@@ -23,7 +23,6 @@ async function bufferToBase64Max600KB(buffer, format) {
 // CREATE & AUTO EMAIL
 export const registerParticipant = async (req, res) => {
   try {
-    console.log(req.body);
     const newData = new Participant(req.body);
     await Participant.create(req.body);
     res.status(201).json(newData);

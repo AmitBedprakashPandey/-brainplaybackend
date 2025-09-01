@@ -1,8 +1,8 @@
 import express from "express";
-import * as controller from "../controllers/OtpController.js";
+import {sendOtp,verifyOtp} from "../controllers/OtpController.js";
 
 const router = express.Router();
 
-router.post("/send-otp", controller.sendOtp);
-router.post("/verify-otp", controller.verifyOtp);
+router.post("/send-otp", sendOtp);
+router.post("/verify-otp",verifyOtp);
 export default router;

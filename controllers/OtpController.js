@@ -50,7 +50,7 @@ export const sendOtp = async (req, res) => {
     await transporter.sendMail(mailOptions);
     res.json("OTP sent successfully");
   } catch (err) {
-    console.error(err);
+    console.log(err);
     res.status(500).json({ error: "Failed to send OTP" });
   }
 };
@@ -59,6 +59,7 @@ export const sendOtp = async (req, res) => {
 export const verifyOtp = async (req, res) => {
   try {
     const { username, otp, purpose } = req.body;
+          console.log(req.body);
 
     if (!username || !otp)
       return res.status(400).json({ error: "Username and OTP required" });

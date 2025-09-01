@@ -4,6 +4,12 @@ import express from "express";
 import cors from "cors";
 import mongoose from "mongoose";
 
+const app = express();
+// Enable CORS for all origins (you might want to restrict this in production)
+app.use(cors());
+app.use(express.json({ limit: '5mb' })); // Allow large Base64 uploads
+app.use(express.urlencoded({ extended: true }));
+
 import participantRoutes from "./routes/participantRoutes.js";
 import mailRoutes from "./routes/mailRoutes.js";
 import examRoutes from "./routes/examRoutes.js";
@@ -17,11 +23,8 @@ import EnquiryRoutes from "./routes/EnquiryRoutes.js";
 import PhonePeRouter from "./routes/PhonePeRouter.js";
 
 
-const app = express();
-// Enable CORS for all origins (you might want to restrict this in production)
-app.use(cors());
 
-app.use(express.json({ limit: '5mb' })); // Allow large Base64 uploads
+
 app.use("/api/auth", AuthRoutes);
 app.use('/api/students', participantRoutes);
 app.use('/api/exams', examRoutes);
