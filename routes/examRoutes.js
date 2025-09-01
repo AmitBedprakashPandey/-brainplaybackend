@@ -11,7 +11,7 @@ const storage = multer.memoryStorage();
 const upload = multer({ storage });
 
 // Routes
-router.get("/get", apiKeyAuth, controller.getAllExamsForWeb); // Get all exams for web
+router.get("/get",controller.getAllExamsForWeb); // Get all exams for web
 
 router.post("/", upload.single("file"), authMiddleware, controller.createExam); // Create exam with PDF
 router.get("/", authMiddleware, controller.getExams); // Get all exams

@@ -8,6 +8,6 @@ router.post("/", controller.createEvents);
 router.get("/", controller.fetchEvents);
 router.put("/:id", controller.updateEvents);
 router.delete("/:id", controller.deleteEvents);
-router.get("/get", apiKeyAuth, controller.fetchEventsForWeb);
+router.get("/get", controller.fetchEventsForWeb);
 
 export default router;

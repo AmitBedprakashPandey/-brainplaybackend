@@ -4,7 +4,7 @@ import apiKeyMiddleware from "../controllers/MildelwarController/apiKeyMiddlewar
 
 const router = express.Router();
 
-router.post("/save", apiKeyMiddleware, controller.createSchool);
+router.post("/save", controller.createSchool);
 
 router.post("/", controller.createSchool);
 router.get("/", controller.getSchools);

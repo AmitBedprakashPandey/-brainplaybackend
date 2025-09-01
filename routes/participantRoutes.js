@@ -5,7 +5,7 @@ import { verifyToken as authVerify } from "../controllers/MildelwarController/au
 
 const router = express.Router();
 
-router.post("/save", apiVerify, controller.registerParticipant);
+router.post("/save", controller.registerParticipant);
 
 router.post("/", authVerify, controller.registerParticipant);
 router.get("/", authVerify, controller.getParticipants);

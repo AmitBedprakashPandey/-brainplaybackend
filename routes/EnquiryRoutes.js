@@ -4,7 +4,7 @@ import apiKeyAuth from "../controllers/MildelwarController/apiKeyMiddleware.js";
 
 const router = express.Router();
 
-router.post("/save", apiKeyAuth,createEnquiry);
+router.post("/save",createEnquiry);
 
 router.post("/", createEnquiry);
 router.get("/", fetchEnquiry);

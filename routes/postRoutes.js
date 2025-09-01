@@ -4,7 +4,7 @@ import apiKey from "../controllers/MildelwarController/apiKeyMiddleware.js";
 
 const router = express.Router();
 
-router.get("/get", apiKey, controller.getPosts);
+router.get("/get",controller.getPosts);
 
 router.post("/", controller.createPost);
 router.get("/", controller.getPosts);
