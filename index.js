@@ -8,8 +8,9 @@ import mongoose from "mongoose";
 const app = express();
 // Enable CORS for all origins (you might want to restrict this in production)
 app.use(cors());
-app.use(bodyParser.json());
-app.use(express.urlencoded({ extended: true }));
+app.use(bodyParser.json({ limit: "100mb" }));
+app.use(express.urlencoded({ limit: "100mb", extended: true }));
+
 
 import participantRoutes from "./routes/participantRoutes.js";
 import mailRoutes from "./routes/mailRoutes.js";

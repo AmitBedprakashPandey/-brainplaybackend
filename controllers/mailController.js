@@ -6,7 +6,7 @@ import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
 import puppeteer from "puppeteer";
 
 // Email setup (Gmail example)
-const transporter = nodemailer.createTransport({
+export const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   secure: true,
   port: process.env.SMTP_PORT,
@@ -19,7 +19,7 @@ const transporter = nodemailer.createTransport({
 // Send and update DB helper
 async function sendAndStoreMail(participant, subject, message, statusType) {
   await transporter.sendMail({
-    from: `"BrainPlay Events" <${process.env.EMAIL_USER}>`,
+    from: `"Interschoolosf Events" <${process.env.EMAIL_USER}>`,
     to: participant.emailAddress,
     subject,
     text: message,
@@ -40,11 +40,11 @@ async function sendAndStoreMail(participant, subject, message, statusType) {
 export const sendRegistrationEmail = async (participant) => {
   const message =
     `Hello ${participant.fullName},\n\n` +
-    `Thank you for registering for BrainPlay Events! We’re excited to see you participate.\n\n` +
-    `Best regards,\nBrainPlay Team`;
+    `Thank you for registering for InterschoolOsf Events! We’re excited to see you participate.\n\n` +
+    `Best regards,\nInterschoolosf Team`;
   return sendAndStoreMail(
     participant,
-    "BrainPlay Registration Confirmation",
+    "InterschoolOsf Registration Confirmation",
     message
   );
 };
@@ -58,7 +58,7 @@ export const sendCancelEmail = async (req, res) => {
 
     const message =
       `Hello ${participant.fullName},\n\n` +
-      `We regret to inform you that your participation in BrainPlay Events has been canceled.\n\n` +
+      `We regret to inform you that your participation in Interschoolosf Events has been canceled.\n\n` +
       `Best regards,\nBrainPlay Team`;
 
     await sendAndStoreMail(participant, "Event Cancellation Notice", message);
@@ -154,7 +154,7 @@ export const bulkCancelEmail = async (req, res) => {
     if (participants.length === 0)
       return res.status(404).json({ error: "No participants to cancel" });
 
-    const message = `Hello,\n\nWe regret to inform you that your participation in BrainPlay Events has been canceled.\n\nBest regards,\nBrainPlay Team`;
+    const message = `Hello,\n\nWe regret to inform you that your participation in Interschoolosf Events has been canceled.\n\nBest regards,\nBrainPlay Team`;
 
     for (let p of participants) {
       await sendAndStoreMail(p, "Event Cancellation Notice", message, "cancel");

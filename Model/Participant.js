@@ -38,6 +38,8 @@ const participantSchema = new mongoose.Schema(
     status: { type: String, default: "pending" },
     reason: { type: String },
     agree: { type: Boolean, default: false },
+    orderId:{type :String, required:true},
+    book:{type:Boolean, default :false}
   },
   { timestamps: true }
 );

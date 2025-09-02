@@ -1,6 +1,6 @@
 import sharp from "sharp";
 import Participant from "../Model/Participant.js";
-
+import { transporter } from "../controllers/mailController.js";
 // Compress & Base64 conversion function
 async function bufferToBase64Max600KB(buffer, format) {
   let quality = 100;
@@ -24,8 +24,30 @@ async function bufferToBase64Max600KB(buffer, format) {
 export const registerParticipant = async (req, res) => {
   try {
     const newData = new Participant(req.body);
-    await Participant.create(req.body);
+    await Participant.create(req.body);    
+    
+
+
     res.status(201).json(newData);
+
+    transporter.sendMail({
+      from:`Interschoolosf <${process.env.EMAIL_USER}>`,
+      to: newData.email,
+      subject:`Interschoolosf in registration successfully`,
+      html: `
+        <div style="font-family: Arial, sans-serif; line-height: 1.5;">
+          <h2 style="color: #4CAF50;">Registration Successful 🎉</h2>
+          <p>Hello <strong>${userName}</strong>,</p>
+          <p>Your registration was successful! Welcome to our platform.</p>
+          <p style="margin-top: 20px;">Best regards,<br><b>The Interschoolosf Team</b></p>
+        </div>
+      `,
+    }) .then(info => {
+        console.log("Mail sent:", info.messageId);
+      })
+      .catch(mailErr => {
+        console.error("Error sending registration email:", mailErr);
+      });
   } catch (err) {
     console.log(err);
     res.status(400).json({ error: err.message });

@@ -16,8 +16,9 @@ const examSchema = new mongoose.Schema(
     subject: { type: String, required: true },
     passingMarks: { type: String, required: true },
     totalMarks: { type: String, required: true },
-    lastregistereddate: { type: Date, default: 0 },
+    lastregistereddate: { type: Date },
     examDate: { type: Date },
+    examEndDate: { type: Date },
     status: { type: Boolean, required: true, default: false },
   },
   { timestamps: true }
