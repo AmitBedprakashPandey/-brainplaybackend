@@ -1,12 +1,18 @@
 import express from "express";
-import { createPayment, checkPaymentStatus } from "../controllers/PhonePeController.js";
+import {
+  createPayment,
+  checkPaymentStatus,
+  getPhonePeToken,
+  webhool,
+} from "../controllers/PhonePeController.js";
 
 const router = express.Router();
 
-// POST /api/phonepe/create
 router.post("/create", createPayment);
 
-// GET /api/phonepe/status/:merchantOrderId
 router.get("/status/:merchantOrderId", checkPaymentStatus);
+router.get("/getPhonePeToken", getPhonePeToken);
+router.post("/webhook", webhool);
+
 
 export default router;

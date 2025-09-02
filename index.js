@@ -2,12 +2,13 @@ import dotenv from "dotenv";
 dotenv.config();
 import express from "express";
 import cors from "cors";
+import bodyParser from "body-parser"
+import ngrok from "ngrok";
 import mongoose from "mongoose";
-
 const app = express();
 // Enable CORS for all origins (you might want to restrict this in production)
 app.use(cors());
-app.use(express.json({ limit: '5mb' })); // Allow large Base64 uploads
+app.use(bodyParser.json());
 app.use(express.urlencoded({ extended: true }));
 
 import participantRoutes from "./routes/participantRoutes.js";
@@ -37,10 +38,19 @@ app.use('/api/enquiry', EnquiryRoutes);
 
 app.use('/api/mail', mailRoutes);
 app.use('/api/phonepe',PhonePeRouter)
+const PORT = process.env.PORT;
+
 
 mongoose.connect(process.env.MONGO_URI)
 .then(() => console.log('✅ MongoDB connected'))
 .catch(err => console.error('❌ MongoDB connection error:', err));
 
-const PORT = process.env.PORT;
-app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+
+app.listen(PORT, async () => {
+    console.log(`🚀 Server running on port ${PORT}`)
+    
+    //   const url = await ngrok.connect(PORT);
+    //   console.log(`🌍 Public URL: ${url}`);
+    
+    
+});

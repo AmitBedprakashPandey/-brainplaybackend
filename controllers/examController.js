@@ -63,7 +63,6 @@ export const getExams = async (req, res) => {
 
 export const getAllExamsForWeb = async (req, res) => {
   try {
-    console.log(2);
     
     const exams = await Exam.find();
     res.json(exams);
