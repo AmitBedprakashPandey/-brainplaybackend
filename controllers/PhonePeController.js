@@ -1,5 +1,4 @@
-import dotenv from "dotenv";
-dotenv.config()
+
 import axios from "axios";
 import {
   StandardCheckoutClient,
@@ -13,12 +12,7 @@ const clientId = process.env.PHONEPE_MERCHANT_ID;
 const clientSecret = process.env.PHONEPE_SALT_KEY;
 const clientVersion = process.env.PHONEPE_SALT_INDEX;
 
-const client = StandardCheckoutClient.getInstance(
-  clientId,
-  clientSecret,
-  clientVersion,
-  Env.PRODUCTION
-);
+const client = StandardCheckoutClient.getInstance(clientId,clientSecret,clientVersion, Env.PRODUCTION);
 
 const requestBody = new URLSearchParams({
   client_version: "1",

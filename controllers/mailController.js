@@ -1,5 +1,4 @@
-import dotenv from "dotenv";
-dotenv.config();
+
 import nodemailer from "nodemailer";
 import Participant from "../Model/Participant.js";
 import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";

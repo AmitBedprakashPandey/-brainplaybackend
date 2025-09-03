@@ -1,16 +1,14 @@
-import dotenv from "dotenv";
-dotenv.config();
 import OTP from "../Model/Otp.js";
 import bcrypt from "bcrypt";
 import { transporter } from "../controllers/mailController.js";
 
-const generateOtp = () =>
-  Math.floor(100000 + Math.random() * 900000).toString();
+const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
 
 // Send OTP
 export const sendOtp = async (req, res) => {
   try {
     const { username, purpose } = req.body;
+          console.log(req.body);
 
     if (!username)
       return res.status(400).json({ error: "Username/email required" });
