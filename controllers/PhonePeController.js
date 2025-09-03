@@ -13,7 +13,7 @@ const clientId = process.env.PHONEPE_MERCHANT_ID;
 const clientSecret = process.env.PHONEPE_SALT_KEY;
 const clientVersion = process.env.PHONEPE_SALT_INDEX;
 
-const client = StandardCheckoutClient.getInstance(clientId,clientSecret,clientVersion, Env.PRODUCTION);
+const client = StandardCheckoutClient.getInstance(clientId,clientSecret,clientVersion, Env.SANDBOX);
 
 const requestBody = new URLSearchParams({
   client_version: "1",

@@ -22,7 +22,7 @@ const EventSchema = new mongoose.Schema(
     },
     ageGroups: { type: [String], default: [] },
     participationType: { type: String, default: "individual" },
-    genderRestriction: { type: String, default: "both" },
+    genderRestriction: { type: [String], },
     sportsCategory: { type: String, default: "" },
   },
   { timestamps: true }

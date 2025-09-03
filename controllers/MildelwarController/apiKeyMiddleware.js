@@ -1,4 +1,5 @@
-
+import dotenv from "dotenv";
+dotenv.config()
 export default function apiKeyAuth(req, res, next) {
   
   const apiKey = req.header("x-api-key");

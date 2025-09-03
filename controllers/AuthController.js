@@ -1,20 +1,12 @@
-
+import dotenv from "dotenv";
 import bcrypt from "bcrypt";
-import nodemailer from "nodemailer";
 import jwt from "jsonwebtoken";
+dotenv.config()
 
 import Otp from "../Model/Otp.js";
 import User from "../Model/UserModel.js";
 import BlacklistedToken from "../Model/BlacklistedToken.js";
 
-// Mail transporter
-const transporter = nodemailer.createTransport({
-  service: "gmail", // or SMTP
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
 
 // ================= Register =================
 export const register = async (req, res) => {
@@ -41,13 +33,13 @@ export const register = async (req, res) => {
 // ================= Login =================
 export const login = async (req, res) => {
   try {
-    const { username, password } = req.body;
+    const { email, password } = req.body;
 
-    const user = await User.findOne({ username });
-    if (!user) return res.status(404).json({ error: "user not found" });
+    const user = await User.findOne({ username:email });
+    if (!user) return res.status(404).json({ error: "User not found" });
 
     const isMatch = await user.comparePassword(password);
-    if (!isMatch) return res.status(400).json({ error: "Invalid credentials" });
+    if (!isMatch) return res.status(400).json({ error: "Wrong Password" });
 
     const token = jwt.sign(
       { id: user._id, role: user.role },
