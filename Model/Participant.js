@@ -35,6 +35,7 @@ const participantSchema = new mongoose.Schema(
     initituteName: { type: String },
     intituteHead: { type: String },
     classStandard: { type: String, required: true },
+    class: { type: String, required: true },
     status: { type: String, default: "pending" },
     reason: { type: String },
     agree: { type: Boolean, default: false },

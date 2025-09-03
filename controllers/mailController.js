@@ -16,8 +16,19 @@ export const transporter = nodemailer.createTransport({
   },
 });
 
+export async function transporterVerify(req,res) {
+  try {
+  await transporter.verify();
+  res.status(200).json("Server is ready to take our messages")
+  console.log("Server is ready to take our messages");
+} catch (err) {
+  res.status(403).json("Server is not ready to take our messages")
+  console.error("Verification failed", err);
+}
+}
+
 // Send and update DB helper
-async function sendAndStoreMail(participant, subject, message, statusType) {
+export async function sendAndStoreMail(participant, subject, message, statusType) {
   await transporter.sendMail({
     from: `"Interschoolosf Events" <${process.env.EMAIL_USER}>`,
     to: participant.emailAddress,

@@ -9,5 +9,6 @@ router.post("/:id/postpone", mailController.sendPostponeEmail);
 router.get("/test", mailController.testmail);
 router.post("/bulk/cancel", mailController.bulkCancelEmail);
 router.post("/bulk/postpone", mailController.bulkPostponeEmail);
+router.get("/verify", mailController.transporterVerify)
 
 export default router;
