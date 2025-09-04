@@ -13,12 +13,7 @@ const clientId = process.env.PHONEPE_MERCHANT_ID;
 const clientSecret = process.env.PHONEPE_SALT_KEY;
 const clientVersion = process.env.PHONEPE_SALT_INDEX;
 
-const client = StandardCheckoutClient.getInstance(
-  clientId,
-  clientSecret,
-  clientVersion,
-  Env.SANDBOX
-);
+const client = StandardCheckoutClient.getInstance(clientId,clientSecret,clientVersion,Env.PRODUCTION);
 
 const requestBody = new URLSearchParams({
   client_version: "1",
@@ -29,7 +24,7 @@ const requestBody = new URLSearchParams({
 
 export async function getPhonePeToken(req, res) {
   try {
-    const response = await axios.post(`${process.env.PHONEPE_AUTH}`,
+    const response = await axios.post(`https://api.phonepe.com/apis/identity-manager/v1/oauth/token`,
       requestBody,
       {
         headers: {
@@ -58,7 +53,7 @@ export const createPayment = async (req, res) => {
       return res.status(400).json({ success: false, error: "Invalid amount" });
     }
     const merchantOrderId = randomUUID();
-    const metaInfo = MetaInfo.builder().udf1("udf1").udf2("udf2").build();
+    const metaInfo = MetaInfo.builder().udf1("InterschoolOSF").udf2("RegistrationFees").build();
 
     const request = StandardCheckoutPayRequest.builder()
       .merchantOrderId(merchantOrderId)
@@ -68,7 +63,6 @@ export const createPayment = async (req, res) => {
       .build();
 
     const response = await client.pay(request);
-    console.log(response);
 
     return res.status(200).json({ response, merchantOrderId: merchantOrderId });
   } catch (error) {
