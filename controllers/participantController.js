@@ -37,7 +37,7 @@ export const registerParticipant = async (req, res) => {
       html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.5;">
           <h2 style="color: #4CAF50;">Registration Successful 🎉</h2>
-          <p>Hello <strong>${userName}</strong>,</p>
+          <p>Hello <strong>${newData.fullName}</strong>,</p>
           <p>Your registration was successful! Welcome to our platform.</p>
           <p style="margin-top: 20px;">Best regards,<br><b>The Interschoolosf Team</b></p>
         </div>
