@@ -9,7 +9,7 @@ function numberToWords(num) {
   const b = [
     "", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"
   ];
-
+  
   const inWords = (n) => {
     if (n < 20) return a[n];
     if (n < 100) return b[Math.floor(n / 10)] + (n % 10 ? " " + a[n % 10] : "");
@@ -17,11 +17,12 @@ function numberToWords(num) {
     if (n < 1000000) return inWords(Math.floor(n / 1000)) + " Thousand" + (n % 1000 ? " " + inWords(n % 1000) : "");
     return "";
   };
-
+  
   return inWords(num).trim();
 }
 
 export const generateInvoiceHTML = (invoiceData) => {
+const   num = Math.floor(Math.random() * 9_000_000_0000) + 1_000_000_0000;
   return `
 <!DOCTYPE html>
 <html lang="en">
@@ -54,7 +55,7 @@ export const generateInvoiceHTML = (invoiceData) => {
     <!-- Basic Details -->
     <table class="info-table">
       <tr>
-        <th>Pin No</th><td>${invoiceData.pinNumber || 'N/A'}</td>
+        <th>Pin No</th><td>${num}</td>
         <th>Date</th><td>${moment().format("DD-MMM-YYYY")}</td>
       </tr>
       <tr>

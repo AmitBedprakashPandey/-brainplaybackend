@@ -1,4 +1,3 @@
-import sharp from "sharp";
 import Participant from "../Model/Participant.js";
 import { transporter } from "../controllers/mailController.js";
 import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
@@ -10,11 +9,8 @@ export const registerParticipant = async (req, res) => {
   try {
     const newData = new Participant(req.body);
     await Participant.create(req.body);
-
     res.status(201).json(newData);
-
     const html = generateInvoiceHTML(newData);
-
     const browser = await puppeteer.launch();
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "networkidle0" });
