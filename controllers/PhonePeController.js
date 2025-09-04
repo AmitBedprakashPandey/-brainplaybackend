@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-dotenv.config()
+dotenv.config();
 import axios from "axios";
 import {
   StandardCheckoutClient,
@@ -13,7 +13,12 @@ const clientId = process.env.PHONEPE_MERCHANT_ID;
 const clientSecret = process.env.PHONEPE_SALT_KEY;
 const clientVersion = process.env.PHONEPE_SALT_INDEX;
 
-const client = StandardCheckoutClient.getInstance(clientId,clientSecret,clientVersion, Env.SANDBOX);
+const client = StandardCheckoutClient.getInstance(
+  clientId,
+  clientSecret,
+  clientVersion,
+  Env.SANDBOX
+);
 
 const requestBody = new URLSearchParams({
   client_version: "1",
@@ -24,16 +29,16 @@ const requestBody = new URLSearchParams({
 
 export async function getPhonePeToken(req, res) {
   try {
-    const response = await axios.post(
-      "https://api-preprod.phonepe.com/apis/pg-sandbox/v1/oauth/token",
+    const response = await axios.post(`${process.env.PHONEPE_AUTH}`,
       requestBody,
       {
         headers: {
           "Content-Type": "application/x-www-form-urlencoded",
-          Accept: "application/json",
         },
       }
     );
+    console.log(response.data);
+
     res.status(200).json(response.data);
   } catch (error) {
     console.error(
@@ -82,8 +87,8 @@ export const checkPaymentStatus = async (req, res) => {
     const state = { state: response.state.state };
     console.log(response);
 
-    if(response.state === "COMPLETED"){
-        const order = new orderModel(response)
+    if (response.state === "COMPLETED") {
+      const order = new orderModel(response);
       orderModel.create(order);
     }
 
@@ -93,7 +98,7 @@ export const checkPaymentStatus = async (req, res) => {
         .json({ error: "State not found in response", response });
     }
 
-    res.json({state : response.state,orderId:response.orderId});
+    res.json({ state: response.state, orderId: response.orderId });
   } catch (error) {
     console.error("PhonePe status error:", error);
     res.status(500).json({ error: error.message });
