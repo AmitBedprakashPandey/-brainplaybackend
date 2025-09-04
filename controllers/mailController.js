@@ -199,28 +199,28 @@ export const testmail = async (req, res) => {
     const html = generateInvoiceHTML(invoiceData);
 
     // 2. Convert to PDF
-    const browser = await puppeteer.launch();
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: "networkidle0" });
-    const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
-    await browser.close();
+    // const browser = await puppeteer.launch();
+    // const page = await browser.newPage();
+    // await page.setContent(html, { waitUntil: "networkidle0" });
+    // const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
+    // await browser.close();
 
-    // 4. Send Email
-    await transporter.sendMail({
-      from: `"Your Company" <${process.env.EMAIL_USER}>`,
-      to: "kumartechinfo92@gmail.com",
-      subject: "Invoice PDF",
-      text: "Please find attached your invoice.",
-      attachments: [
-        {
-          filename: "invoice.pdf",
-          content: pdfBuffer,
-          contentType: "application/pdf",
-        },
-      ],
-    });
+    // // 4. Send Email
+    // await transporter.sendMail({
+    //   from: `"Your Company" <${process.env.EMAIL_USER}>`,
+    //   to: "kumartechinfo92@gmail.com",
+    //   subject: "Invoice PDF",
+    //   text: "Please find attached your invoice.",
+    //   attachments: [
+    //     {
+    //       filename: "invoice.pdf",
+    //       content: pdfBuffer,
+    //       contentType: "application/pdf",
+    //     },
+    //   ],
+    // });
 
-    res.send("Invoice sent successfully!");
+    res.send(html);
   } catch (err) {
     console.error(err);
     res.status(500).send("Error sending invoice");

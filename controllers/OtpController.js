@@ -10,8 +10,7 @@ export const sendOtp = async (req, res) => {
     const { username, purpose } = req.body;
           console.log(req.body);
 
-    if (!username)
-      return res.status(400).json({ error: "Username/email required" });
+    if (!username)return res.status(400).json({ error: "Username/email required" });
 
     const otp = generateOtp();
     const otpHash = await bcrypt.hash(otp, 10);
