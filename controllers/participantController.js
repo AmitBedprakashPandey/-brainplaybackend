@@ -1,40 +1,32 @@
 import sharp from "sharp";
 import Participant from "../Model/Participant.js";
 import { transporter } from "../controllers/mailController.js";
+import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
+import puppeteer from "puppeteer";
 // Compress & Base64 conversion function
-async function bufferToBase64Max600KB(buffer, format) {
-  let quality = 100;
-  let outputBuffer = await sharp(buffer)
-    .toFormat(format === "jpg" ? "jpeg" : format)
-    .jpeg({ quality })
-    .toBuffer();
-
-  while (outputBuffer.length > 600 * 1024 && quality > 10) {
-    quality -= 5;
-    outputBuffer = await sharp(buffer)
-      .toFormat(format === "jpg" ? "jpeg" : format)
-      .jpeg({ quality })
-      .toBuffer();
-  }
-
-  return `data:image/${format};base64,${outputBuffer.toString("base64")}`;
-}
 
 // CREATE & AUTO EMAIL
 export const registerParticipant = async (req, res) => {
   try {
     const newData = new Participant(req.body);
-    await Participant.create(req.body);    
-    
-
+    await Participant.create(req.body);
 
     res.status(201).json(newData);
 
-    transporter.sendMail({
-      from:`Interschoolosf <${process.env.EMAIL_USER}>`,
-      to: newData.email,
-      subject:`Interschoolosf in registration successfully`,
-      html: `
+    const html = generateInvoiceHTML(newData);
+
+    const browser = await puppeteer.launch();
+    const page = await browser.newPage();
+    await page.setContent(html, { waitUntil: "networkidle0" });
+    const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
+    await browser.close();
+
+    transporter
+      .sendMail({
+        from: `Interschoolosf <${process.env.EMAIL_USER}>`,
+        to: newData.email,
+        subject: `Interschoolosf in registration successfully`,
+        html: `
         <div style="font-family: Arial, sans-serif; line-height: 1.5;">
           <h2 style="color: #4CAF50;">Registration Successful 🎉</h2>
           <p>Hello <strong>${newData.fullName}</strong>,</p>
@@ -42,10 +34,18 @@ export const registerParticipant = async (req, res) => {
           <p style="margin-top: 20px;">Best regards,<br><b>The Interschoolosf Team</b></p>
         </div>
       `,
-    }) .then(info => {
+        attachments: [
+          {
+            filename: "IOSF-Invoice.pdf",
+            content: pdfBuffer,
+            contentType: "application/pdf",
+          },
+        ],
+      })
+      .then((info) => {
         console.log("Mail sent:", info.messageId);
       })
-      .catch(mailErr => {
+      .catch((mailErr) => {
         console.error("Error sending registration email:", mailErr);
       });
   } catch (err) {

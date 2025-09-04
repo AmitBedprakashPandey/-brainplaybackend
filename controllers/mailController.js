@@ -1,5 +1,5 @@
 import dotenv from "dotenv";
-dotenv.config()
+dotenv.config();
 import nodemailer from "nodemailer";
 import Participant from "../Model/Participant.js";
 import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
@@ -16,19 +16,24 @@ export const transporter = nodemailer.createTransport({
   },
 });
 
-export async function transporterVerify(req,res) {
+export async function transporterVerify(req, res) {
   try {
-  await transporter.verify();
-  res.status(200).json("Server is ready to take our messages")
-  console.log("Server is ready to take our messages");
-} catch (err) {
-  res.status(403).json("Server is not ready to take our messages")
-  console.error("Verification failed", err);
-}
+    await transporter.verify();
+    res.status(200).json("Server is ready to take our messages");
+    console.log("Server is ready to take our messages");
+  } catch (err) {
+    res.status(403).json("Server is not ready to take our messages");
+    console.error("Verification failed", err);
+  }
 }
 
 // Send and update DB helper
-export async function sendAndStoreMail(participant, subject, message, statusType) {
+export async function sendAndStoreMail(
+  participant,
+  subject,
+  message,
+  statusType
+) {
   await transporter.sendMail({
     from: `"Interschoolosf Events" <${process.env.EMAIL_USER}>`,
     to: participant.emailAddress,
@@ -181,22 +186,117 @@ export const bulkCancelEmail = async (req, res) => {
   }
 };
 
-
 export const testmail = async (req, res) => {
   try {
     // Example invoice data
-    const invoiceData = {
-      id: 12345,
-      date: new Date().toLocaleDateString(),
-      customer: "Amit Pandey",
-      items: [
-        { name: "Product A", qty: 2, price: 500 },
-        { name: "Product B", qty: 1, price: 1200 },
+    const participant = {
+      fullName: "Amit Kumar",
+      fatherName: "Rajesh Kumar",
+      motherName: "Sunita Devi",
+      dateOfBirth: "04-09-2005",
+      aadharNumber: "123456789012",
+      addressLine1: "123 Main Street",
+      addressLine2: "Near City Mall",
+      city: "Lucknow",
+      state: "Uttar Pradesh",
+      pinCode: "226001",
+      primaryPhone: "9876543210",
+      alternatePhone: "9123456780",
+      fatherPhone: "9876543210",
+      motherPhone: "9123456780",
+      email: "amit.kumar@example.com",
+      gender: "Male",
+      schoolId: "SCH001",
+      schoolName: "Delhi Public School",
+      principalName: "Mr. Sharma",
+      schoolContactNumber: "0522-123456",
+      schoolEmail: "principal@dpslucknow.edu",
+      schoolAddressLine1: "Sector 10, Gomti Nagar",
+      schoolAddressLine2: "Near City Park",
+      schoolCity: "Lucknow",
+      schoolState: "Uttar Pradesh",
+      schoolPinCode: "226010",
+      profilePhotoBase64: null,
+      sportsEvents: [
+        {
+          _id: "68b48dc6a9605427e09c8c80",
+          title: "Cricket Tournament",
+          description: "Reach before time at the venue on scheduled date.",
+          category: "sports",
+          startDate: "2025-12-13",
+          endDate: "2025-12-20",
+          registrationDeadline: "2025-10-10",
+          venue: "Updated Soon",
+          price: 799,
+          organizer: "Vishal Kapal",
+          organizerEmail: "info@interschoolosf.in",
+          requirements: "Sports wear, Cricket kit, Water Bottle etc.",
+          prizes: "Trophies, Medals and Cash Prize For Winners",
+          status: "upcoming",
+          ageGroups: ["under-12", "under-14", "under-16"],
+          participationType: "team",
+          genderRestriction: ["male"],
+          sportsCategory: "Team Sports",
+          createdAt: new Date(1756663238193),
+          updatedAt: new Date(1756933973872),
+          __v: 0,
+        },
       ],
+      examsEvents: [
+        {
+          _id: "68b490f5a9605427e09c8cfc",
+          title: "Mathematics",
+          description:
+            "The Mathematics Olympiad is a competitive exam designed to challenge young minds and enhance problem-solving skills. It goes beyond regular school curriculum",
+          duration: "120",
+          totalQuestions: "50",
+          perQuestionMarks: "2",
+          negativeMarks: "0",
+          price: "349",
+          subject: "Maths",
+          passingMarks: "50",
+          totalMarks: "100",
+          lastregistereddate: new Date("2025-11-15T00:00:00.000Z"),
+          examDate: new Date("2025-11-09T00:00:00.000Z"),
+          status: true,
+          createdAt: new Date("2025-08-31T18:14:13.802Z"),
+          updatedAt: new Date("2025-09-03T20:44:48.733Z"),
+          __v: 0,
+        },{
+          _id: "68b490f5a9605427e09cdfdgd8cfc",
+          title: "Essay writing",
+          description:
+            "The Mathematics Olympiad is a competitive exam designed to challenge young minds and enhance problem-solving skills. It goes beyond regular school curriculum",
+          duration: "120",
+          totalQuestions: "50",
+          perQuestionMarks: "2",
+          negativeMarks: "0",
+          price: "349",
+          subject: "Essay writing",
+          passingMarks: "50",
+          totalMarks: "100",
+          lastregistereddate: new Date("2025-11-15T00:00:00.000Z"),
+          examDate: new Date("2025-11-09T00:00:00.000Z"),
+          status: true,
+          createdAt: new Date("2025-08-31T18:14:13.802Z"),
+          updatedAt: new Date("2025-09-03T20:44:48.733Z"),
+          __v: 0,
+        }
+      ],
+      type: "school",
+      initituteName: "ABC Coaching Institute",
+      intituteHead: "Ravi Shankar",
+      classStandard: "10",
+      class: "A",
+      status: "pending",
+      reason: "",
+      agree: true,
+      orderId: "ORD123456",
+      book: "book",
     };
 
     // 1. Generate HTML
-    const html = generateInvoiceHTML(invoiceData);
+    const html = generateInvoiceHTML(participant);
 
     // 2. Convert to PDF
     // const browser = await puppeteer.launch();

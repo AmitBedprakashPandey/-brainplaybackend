@@ -9,6 +9,7 @@ router.post("/save", controller.registerParticipant);
 
 router.post("/", authVerify, controller.registerParticipant);
 router.get("/", authVerify, controller.getParticipants);
+router.get("/:id",controller.getParticipant)
 router.put("/:id", authVerify, controller.updateParticipant);
 router.delete("/:id", authVerify, controller.deleteParticipant);
 router.patch("/status/:id", authVerify, controller.upateStatusParticipant);
