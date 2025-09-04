@@ -8,7 +8,6 @@ const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString()
 export const sendOtp = async (req, res) => {
   try {
     const { username, purpose } = req.body;
-          console.log(req.body);
 
     if (!username)return res.status(400).json({ error: "Username/email required" });
 
