@@ -57,7 +57,6 @@ export const getExams = async (req, res) => {
     
     const exams = await Exam.find();
     res.json(exams);
-  console.log(exams.length);
   
   } 
   catch (err) {

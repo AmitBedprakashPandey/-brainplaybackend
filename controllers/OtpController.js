@@ -12,6 +12,8 @@ export const sendOtp = async (req, res) => {
     if (!username)return res.status(400).json({ error: "Username/email required" });
 
     const otp = generateOtp();
+    console.log("genrate otp",otp);
+    
     const otpHash = await bcrypt.hash(otp, 10);
 
     const newData = new OTP({ purpose, otpHash, username });
@@ -50,6 +52,7 @@ export const verifyOtp = async (req, res) => {
       return res.status(400).json({ error: "Username and OTP required" });
 
     const record = await OTP.findOne({ username, purpose });
+
     if (!record)
       return res.status(400).json({ error: "OTP not found or expired" });
 
