@@ -106,6 +106,22 @@ const   num = Math.floor(Math.random() * 9_000_000_0000) + 1_000_000_0000;
       <p><strong>Terms & Conditions:</strong></p>
       <ul>
         <li>Registration fees are not refundable.</li>
+        <li>
+                          <strong>Hall Ticket / Admit Card Information : </strong> 
+Hall tickets (admit cards) will be sent to all registered candidates on their email ID in the first week of November.
+The hall ticket will include:
+<strong>
+
+Exam Venue,
+
+Exam Date,
+
+Exam Timing
+</strong>
+
+
+Students are requested to check their email carefully and carry the hall ticket on the day of the Olympiad exams and sports events.
+                          </p>             
       </ul>
     </div>
   </div>

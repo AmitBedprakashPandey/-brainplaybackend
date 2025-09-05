@@ -54,9 +54,13 @@ export const getPdf = async (req, res) => {
 // READ - Get all exams
 export const getExams = async (req, res) => {
   try {
+    
     const exams = await Exam.find();
     res.json(exams);
-  } catch (err) {
+  console.log(exams.length);
+  
+  } 
+  catch (err) {
     res.status(500).json({ error: err.message });
   }
 };
@@ -65,6 +69,7 @@ export const getAllExamsForWeb = async (req, res) => {
   try {
     
     const exams = await Exam.find();
+      console.log(exams.length);
     res.json(exams);
   } catch (err) {
     res.status(500).json({ error: err.message });
