@@ -7,11 +7,11 @@ const router = express.Router();
 
 router.post("/save", controller.registerParticipant);
 
-router.post("/", authVerify, controller.registerParticipant);
-router.get("/", authVerify, controller.getParticipants);
+router.post("/",  controller.registerParticipant);
+router.get("/",  controller.getParticipants);
 router.get("/:id",controller.getParticipant)
-router.put("/:id", authVerify, controller.updateParticipant);
-router.delete("/:id", authVerify, controller.deleteParticipant);
-router.patch("/status/:id", authVerify, controller.upateStatusParticipant);
+router.put("/:id",  controller.updateParticipant);
+router.delete("/:id",  controller.deleteParticipant);
+router.patch("/status/:id",  controller.upateStatusParticipant);
 
 export default router;

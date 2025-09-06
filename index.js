@@ -1,10 +1,9 @@
 import dotenv from "dotenv";
-dotenv.config();
 import express from "express";
 import cors from "cors";
-import bodyParser from "body-parser"
-import ngrok from "ngrok";
+import bodyParser from "body-parser";
 import mongoose from "mongoose";
+dotenv.config();
 const app = express();
 // Enable CORS for all origins (you might want to restrict this in production)
 app.use(cors());

@@ -1,21 +1,15 @@
 import Participant from "../Model/Participant.js";
 import { transporter } from "../controllers/mailController.js";
 import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
-import puppeteer from "puppeteer";
+import Puppeteer  from "puppeteer";
 // Compress & Base64 conversion function
 
 // CREATE & AUTO EMAIL
 export const registerParticipant = async (req, res) => {
   try {
     const newData = new Participant(req.body);
-    await Participant.create(req.body);
-    res.status(201).json(newData);
-    const html = generateInvoiceHTML(newData);
-    const browser = await puppeteer.launch();
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: "networkidle0" });
-    const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
-    await browser.close();
+    const data = await Participant.create(req.body);
+    res.status(201).json(data);
 
     transporter
       .sendMail({
@@ -29,15 +23,7 @@ export const registerParticipant = async (req, res) => {
           <p>Your registration was successful! Welcome to our platform.</p>
           <p style="margin-top: 20px;">Best regards,<br><b>The Interschoolosf Team</b></p>
         </div>
-      `,
-        attachments: [
-          {
-            filename: "IOSF-Invoice.pdf",
-            content: pdfBuffer,
-            contentType: "application/pdf",
-          },
-        ],
-      })
+      `})
       .then((info) => {
         console.log("Mail sent:", info.messageId);
       })

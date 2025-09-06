@@ -14,12 +14,12 @@ const upload = multer({ storage });
 router.get("/get",controller.getAllExamsForWeb); // Get all exams for web
 
 router.post("/", upload.single("file"), authMiddleware, controller.createExam); // Create exam with PDF
-router.get("/", authMiddleware, controller.getExams); // Get all exams
-router.get("/:id", authMiddleware, controller.getExam); // Get single exam
-router.get("/:id/pdf", authMiddleware, controller.getPdf); // Download PDF directly
-router.put("/:id", authMiddleware, upload.single("file"), controller.updateExam); // Update exam + optional PDF
-router.delete("/:id", authMiddleware, controller.deleteExam); // Delete exam
-router.get("/category/:category", authMiddleware, controller.getExamsByCategory); // Filter by category
-router.get("/status/published", authMiddleware, controller.getPublishedExams); // Published exams
+router.get("/", controller.getExams); // Get all exams
+router.get("/:id",  controller.getExam); // Get single exam
+router.get("/:id/pdf",  controller.getPdf); // Download PDF directly
+router.put("/:id",  upload.single("file"), controller.updateExam); // Update exam + optional PDF
+router.delete("/:id",  controller.deleteExam); // Delete exam
+router.get("/category/:category",  controller.getExamsByCategory); // Filter by category
+router.get("/status/published",  controller.getPublishedExams); // Published exams
 
 export default router;

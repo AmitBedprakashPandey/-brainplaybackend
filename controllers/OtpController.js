@@ -35,6 +35,7 @@ export const sendOtp = async (req, res) => {
     };
 
     await transporter.sendMail(mailOptions);
+    
     res.json("OTP sent successfully");
   } catch (err) {
     console.log(err);
