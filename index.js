@@ -7,7 +7,7 @@ dotenv.config();
 const app = express();
 // Enable CORS for all origins (you might want to restrict this in production)
 app.use(cors({
-  origin: "https://brian-play-admin.vercel.app", 
+  origin: ["https://brian-play-admin.vercel.app","https://www.interschoolosf.in","https://interschoolosf.in"], 
   methods: ["GET", "POST", "PUT", "DELETE"],
   credentials: true
 }));
