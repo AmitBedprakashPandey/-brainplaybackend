@@ -6,6 +6,12 @@ import mongoose from "mongoose";
 dotenv.config();
 const app = express();
 // Enable CORS for all origins (you might want to restrict this in production)
+app.use(cors({
+  origin: "https://brian-play-admin.vercel.app", 
+  methods: ["GET", "POST", "PUT", "DELETE"],
+  credentials: true
+}));
+
 app.use(cors());
 app.use(bodyParser.json({ limit: "100mb" }));
 app.use(express.urlencoded({ limit: "100mb", extended: true }));
