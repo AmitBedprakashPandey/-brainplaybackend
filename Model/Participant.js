@@ -19,7 +19,7 @@ const participantSchema = new mongoose.Schema(
     email: { type: String, required: true, unique: true },
     gender: { type: String, required: true },
     schoolId: { type: String },
-    schoolName: { type: String, required: true },
+    schoolName: { type: String },
     principalName: { type: String },
     schoolContactNumber: { type: String },
     schoolEmail: { type: String },
