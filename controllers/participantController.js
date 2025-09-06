@@ -1,33 +1,58 @@
+import puppeteer from "puppeteer";
 import Participant from "../Model/Participant.js";
 import { transporter } from "../controllers/mailController.js";
 import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
-import Puppeteer  from "puppeteer";
-// Compress & Base64 conversion function
+import FeesSendMail from "../Model/FeesSendMail.js";
 
-// CREATE & AUTO EMAIL
 export const registerParticipant = async (req, res) => {
   try {
     const newData = new Participant(req.body);
-    const data = await Participant.create(req.body);
+    const data = await Participant.create(newData);
     res.status(201).json(data);
 
-    transporter
-      .sendMail({
-        from: `Interschoolosf <${process.env.EMAIL_USER}>`,
-        to: newData.email,
-        subject: `Interschoolosf in registration successfully`,
-        html: `
+    const html = generateInvoiceHTML(data);
+
+    const browser = await puppeteer.launch();
+    const page = await browser.newPage();
+    await page.setContent(html, { waitUntil: "networkidle0" });
+    const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
+    await browser.close();
+    const subject = `Interschoolosf in registration successfully`;
+    const body = `
         <div style="font-family: Arial, sans-serif; line-height: 1.5;">
           <h2 style="color: #4CAF50;">Registration Successful 🎉</h2>
-          <p>Hello <strong>${newData.fullName}</strong>,</p>
+          <p>Hello <strong>${data.fullName}</strong>,</p>
           <p>Your registration was successful! Welcome to our platform.</p>
           <p style="margin-top: 20px;">Best regards,<br><b>The Interschoolosf Team</b></p>
+          <p>Hall Ticket / Admit Card Information : Hall tickets (admit cards) will be sent to all registered candidates on their email ID in the first week of November. The hall ticket will include: Exam Venue, Exam Date, Exam Timing Students are requested to check their email carefully and carry the hall ticket on the day of the Olympiad exams and sports events.</p>
         </div>
-      `})
-      .then((info) => {
+      `;
+    await transporter
+      .sendMail({
+        from: `Interschoolosf <${process.env.EMAIL_USER}>`,
+        to: data.email,
+        subject: subject,
+        html: body,
+        attachments: [
+          {
+            filename: "isof_fees.pdf",
+            content: pdfBuffer,
+            contentType: "application/pdf",
+          },
+        ],
+      })
+      .then(async (info) => {
+        await FeesSendMail.create({
+          body: body,
+          studentid: newData._id,
+          subject: subject,
+          to: newData.email,
+        });
+        res.status(200).json({ message: "Send email successfully" });
         console.log("Mail sent:", info.messageId);
       })
       .catch((mailErr) => {
+        res.status(400).json({ message: "Send email failed" });
         console.error("Error sending registration email:", mailErr);
       });
   } catch (err) {
