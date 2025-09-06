@@ -9,7 +9,6 @@ const app = express();
 app.use(cors({
   origin: ["https://brian-play-admin.vercel.app","https://www.interschoolosf.in","https://interschoolosf.in"], 
   methods: ["GET", "POST", "PUT", "DELETE"],
-  credentials: true
 }));
 
 app.use(cors());
