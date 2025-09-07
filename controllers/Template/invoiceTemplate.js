@@ -79,8 +79,7 @@ const   num = Math.floor(Math.random() * 9_000_000_0000) + 1_000_000_0000;
       </tr>
     </table>
 
-    <!-- Particulars (Olympiad, Books, Sports) -->
-    <!-- <div class="section-title">Particulars</div> -->
+ 
     <table class="particulars-table">
       <tr>
         <th>Particulars</th><th>Amount (₹)</th>
@@ -90,7 +89,7 @@ const   num = Math.floor(Math.random() * 9_000_000_0000) + 1_000_000_0000;
       }
       ${
      
-        invoiceData.book &&   `<tr><td>Book - ${ invoiceData.examsEvents.filter((exam) => exam.subject != "Essay writing").map((item)=>item.title)}</td><td>${invoiceData.examsEvents.filter((exam) => {return exam.subject != "Essay writing"}).length * Number(249)}</td></tr>`
+        invoiceData.book &&   `<tr><td>Book - ${ invoiceData.examsEvents.filter((exam) => exam.subject != "Essay writing").map((item)=>item.title)}</td><td>${invoiceData.book && invoiceData.examsEvents.filter((exam) => {return exam.subject != "Essay writing"}).length * Number(249)}</td></tr>`
       }
       ${
         invoiceData.examsEvents?.map(s => `<tr><td>Olympiad - ${s.title}</td><td>${s.price}</td></tr>`)
@@ -98,8 +97,8 @@ const   num = Math.floor(Math.random() * 9_000_000_0000) + 1_000_000_0000;
     </table>
 
     <!-- Total -->
-    <p><strong>Grand Total:</strong> ${invoiceData.sportsEvents.reduce((total, item) => {return total + Number(item?.price || 0)}, 0) + invoiceData.examsEvents.reduce((total, item) => {return total + Number(item?.price || 0)}, 0) + invoiceData.examsEvents.filter((exam) => {return exam.subject != "Essay writing"}).length * 249}</p>
-    <p><strong>Amount in Words:</strong> ${numberToWords(invoiceData.sportsEvents.reduce((total, item) => {return total + Number(item?.price || 0)}, 0) + invoiceData.examsEvents.reduce((total, item) => {return total + Number(item?.price || 0)}, 0) + invoiceData.examsEvents.filter((exam) => {return exam.subject != "Essay writing"}).length * 249)}</p>
+    <p><strong>Grand Total:</strong> ${invoiceData.sportsEvents.reduce((total, item) => {return total + Number(item?.price || 0)}, 0) + invoiceData.examsEvents.reduce((total, item) => {return total + Number(item?.price || 0)}, 0) + (invoiceData.book && invoiceData.examsEvents.filter((exam) => {return exam.subject != "Essay writing"}).length * 249)}</p>
+    <p><strong>Amount in Words:</strong> ${numberToWords(invoiceData.sportsEvents.reduce((total, item) => {return total + Number(item?.price || 0)}, 0) + invoiceData.examsEvents.reduce((total, item) => {return total + Number(item?.price || 0)}, 0) + (invoiceData.book && invoiceData.examsEvents.filter((exam) => {return exam.subject != "Essay writing"}).length * 249))}</p>
 
     <!-- Terms & Conditions -->
     <div class="footer">
