@@ -23,6 +23,7 @@ export const registerParticipant = async (req, res) => {
           <p>Hall Ticket / Admit Card Information : Hall tickets (admit cards) will be sent to all registered candidates on their email ID in the first week of November. The hall ticket will include: Exam Venue, Exam Date, Exam Timing Students are requested to check their email carefully and carry the hall ticket on the day of the Olympiad exams and sports events.</p>
         </div>
       `;
+      const subject = "Registration Successful Done 🎉🎉"
     await transporter
       .sendMail({
         from: `Interschoolosf <${process.env.EMAIL_USER}>`,
