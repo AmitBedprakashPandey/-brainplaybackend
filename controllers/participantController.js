@@ -2,6 +2,7 @@ import Participant from "../Model/Participant.js";
 import { transporter } from "../controllers/mailController.js";
 import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
 import FeesSendMail from "../Model/FeesSendMail.js";
+import PdfPrinter from "html-pdf-node";
 
 export const registerParticipant = async (req, res) => {
   try {
@@ -11,14 +12,8 @@ export const registerParticipant = async (req, res) => {
 
     const html = generateInvoiceHTML(data);
 
-    // const browser = await puppeteer.launch({
-    //     args: ["--no-sandbox", "--disable-setuid-sandbox"],
-    // });
-    // const page = await browser.newPage();
-    // await page.setContent(html, { waitUntil: "networkidle0" });
-    // const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
-    // await browser.close();
-    // const subject = `Interschoolosf in registration successfully`;
+    const file = { content: html };
+    const pdfBuffer = await PdfPrinter.generatePdf(file, { format: "A4" });
     const body = `
         <div style="font-family: Arial, sans-serif; line-height: 1.5;">
           <h2 style="color: #4CAF50;">Registration Successful 🎉</h2>
@@ -37,7 +32,7 @@ export const registerParticipant = async (req, res) => {
         attachments: [
           {
             filename: "isof_fees.pdf",
-            // content: pdfBuffer,
+            content: pdfBuffer,
             contentType: "application/pdf",
           },
         ],
