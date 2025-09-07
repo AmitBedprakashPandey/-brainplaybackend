@@ -49,7 +49,9 @@ export const sendFeesRecepit = async (req, res) => {
     const html = generateInvoiceHTML(data);
 
     // 2. Convert to PDF
-    const browser = await puppeteer.launch();
+    const browser = await puppeteer.launch({
+           args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    });
     const page = await browser.newPage();
     await page.setContent(html, { waitUntil: "networkidle0" });
     const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
@@ -70,9 +72,11 @@ export const sendFeesRecepit = async (req, res) => {
         ],
       })
       .then(async (info) => {
-        const mail =   await FeesSendMailModel.create(req.body)
-        res.status(200).json(mail);
-        console.log("Mail sent:", info.messageId);
+        if(info.messageId){
+          const mail =   await FeesSendMailModel.create(req.body)
+          res.status(200).json(mail);
+          console.log("Mail sent:", info.messageId);
+        }
       })
       .catch((mailErr) => {
         res.status(400).json({ message: "Send email failed" });
