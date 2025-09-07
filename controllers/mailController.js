@@ -3,8 +3,8 @@ dotenv.config();
 import nodemailer from "nodemailer";
 import Participant from "../Model/Participant.js";
 import { generateInvoiceHTML } from "./Template/invoiceTemplate.js";
-import puppeteer from "puppeteer";
 import FeesSendMailModel from "../Model/FeesSendMail.js";
+import pdf from 'html-pdf-node';
 
 // Email setup (Gmail example)
 export const transporter = nodemailer.createTransport({
@@ -49,13 +49,8 @@ export const sendFeesRecepit = async (req, res) => {
     const html = generateInvoiceHTML(data);
 
     // 2. Convert to PDF
-    const browser = await puppeteer.launch({
-           args: ["--no-sandbox", "--disable-setuid-sandbox"],
-    });
-    const page = await browser.newPage();
-    await page.setContent(html, { waitUntil: "networkidle0" });
-    const pdfBuffer = await page.pdf({ format: "A4", printBackground: true });
-    await browser.close();
+        const file = { content: html };
+    const pdfBuffer = await pdf.generatePdf(file, { format: 'A4' });    
 
     await transporter
       .sendMail({
