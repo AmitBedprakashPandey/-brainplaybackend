@@ -28,7 +28,8 @@ import otpRoutes from "./routes/OtpRoutes.js";
 import AuthRoutes from "./routes/AuthRouter.js";
 import EnquiryRoutes from "./routes/EnquiryRoutes.js";
 import PhonePeRouter from "./routes/PhonePeRouter.js";
-
+import MegaRoutes from "./routes/MegaRoutes.js";
+import OrderRoutes from "./routes/orderRoutes.js";
 
 
 
@@ -41,9 +42,11 @@ app.use('/api/payments', paymentRoutes);
 app.use('/api/news', postRoutes);
 app.use('/api/otp', otpRoutes);
 app.use('/api/enquiry', EnquiryRoutes);
-
+app.use('/api/order',OrderRoutes)
 app.use('/api/mail', mailRoutes);
 app.use('/api/phonepe',PhonePeRouter)
+app.use('/api/mega', MegaRoutes);
+
 const PORT = process.env.PORT;
 
 
