@@ -68,7 +68,6 @@ export const getAllExamsForWeb = async (req, res) => {
   try {
     
     const exams = await Exam.find();
-      console.log(exams.length);
     res.json(exams);
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -90,7 +89,6 @@ export const getExam = async (req, res) => {
 export const updateExam = async (req, res) => { 
   try {
     const exam = await Exam.findById(req.params.id); 
-    console.log(req.body.examType);
 
     if (!exam) return res.status(404).json({ message: "Exam not found" });
 

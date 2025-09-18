@@ -7,7 +7,7 @@ import nodemailer from "nodemailer";
 
 const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
 
-export const transporter = nodemailer.createTransport({
+const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   secure: true,
   port: process.env.SMTP_PORT,
@@ -61,7 +61,6 @@ export const sendOtp = async (req, res) => {
 export const verifyOtp = async (req, res) => {
   try {
     const { username, otp, purpose } = req.body;
-          console.log(req.body);
 
     if (!username || !otp)
       return res.status(400).json({ error: "Username and OTP required" });
