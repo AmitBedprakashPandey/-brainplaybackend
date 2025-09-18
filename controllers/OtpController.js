@@ -9,7 +9,7 @@ const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString()
 
 const transporter = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
-  secure: true,
+  secure: false,
   port: process.env.SMTP_PORT,
   auth: {
     user: process.env.EMAIL_USER,
