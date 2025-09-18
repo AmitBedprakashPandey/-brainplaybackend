@@ -2,20 +2,9 @@ import dotenv from "dotenv";
 dotenv.config();
 import OTP from "../Model/Otp.js";
 import bcrypt from "bcrypt";
-import nodemailer from "nodemailer";
-
+import { transporter } from "./mailController.js";
 
 const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
-
-const transporter = nodemailer.createTransport({
-  host: process.env.SMTP_HOST,
-  secure: false,
-  port: process.env.SMTP_PORT,
-  auth: {
-    user: process.env.EMAIL_USER,
-    pass: process.env.EMAIL_PASS,
-  },
-});
 
 
 // Send OTP
