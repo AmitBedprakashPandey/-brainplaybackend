@@ -1,19 +1,18 @@
 import express from "express";
 import * as controller from "../controllers/postController.js";
-import { verifyToken } from "../controllers/MildelwarController/authMiddleware.js";
 
 const router = express.Router();
 
 router.get("/get",controller.getPosts);
 
-router.post("/", verifyToken, controller.createPost);
-router.get("/", verifyToken, controller.getPosts);
-router.get("/:id", verifyToken, controller.getPost);
-router.put("/:id", verifyToken, controller.updatePost);
-router.delete("/:id", verifyToken, controller.deletePost);
-router.get("/category/:category", verifyToken, controller.getPostsByCategory);
-router.get("/featured", verifyToken, controller.getFeaturedPosts);
-router.get("/status/active", verifyToken, controller.getActivePosts);
-router.patch("/:id/views", verifyToken, controller.incrementViewCount);
+router.post("/",  controller.createPost);
+router.get("/",  controller.getPosts);
+router.get("/:id",  controller.getPost);
+router.put("/:id",  controller.updatePost);
+router.delete("/:id",  controller.deletePost);
+router.get("/category/:category",  controller.getPostsByCategory);
+router.get("/featured",  controller.getFeaturedPosts);
+router.get("/status/active",  controller.getActivePosts);
+router.patch("/:id/views",  controller.incrementViewCount);
 
 export default router;

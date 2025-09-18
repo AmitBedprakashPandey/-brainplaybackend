@@ -11,6 +11,6 @@ router.post("/forgot-password", authController.forgotPassword);
 router.post("/verify-otp-reset", authController.verifyOTPAndReset);
 
 // Protected route (for logout if you want server check)
-router.post("/logout", verifyToken, authController.logout);
+router.post("/logout", authController.logout);
 
 export default router;
