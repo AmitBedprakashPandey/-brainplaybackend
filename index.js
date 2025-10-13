@@ -25,7 +25,8 @@ import EnquiryRoutes from "./routes/EnquiryRoutes.js";
 import PhonePeRouter from "./routes/PhonePeRouter.js";
 import MegaRoutes from "./routes/MegaRoutes.js";
 import OrderRoutes from "./routes/orderRoutes.js";
-
+import TestRoomRouter from "./routes/TestRoomRouter.js";
+import LiveSportsRouter from "./routes/LiveSportsRouter.js";
 
 
 app.use("/api/auth", AuthRoutes);
@@ -41,6 +42,8 @@ app.use('/api/order',OrderRoutes)
 app.use('/api/mail', mailRoutes);
 app.use('/api/phonepe',PhonePeRouter)
 app.use('/api/mega', MegaRoutes);
+app.use('/api/testroom',TestRoomRouter)
+app.use('/api/livesport',LiveSportsRouter)
 
 const PORT = process.env.PORT;
 

@@ -27,7 +27,6 @@ export const uploadPdfMulter = multer({
 const MEGA_EMAIL = process.env.MEGA_EMAIL;
 const MEGA_PASSWORD = process.env.MEGA_PASSWORD;
 
-
 async function getOrCreateFolder(parent, folderName) {
   let folder = parent.children.find(
     (child) => child.name === folderName && child.directory
